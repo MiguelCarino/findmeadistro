@@ -8,6 +8,29 @@
 
 These distributions may include familiar options, remixes, country exclusives, and more. FMAD is seeking additional distributions, so if you have suggestions, please submit them in the [issues](https://github.com/MiguelCarino/findmeadistro/issues). Currently, the focus is on Linux distributions primarily for x86_64 workstations, though server images and other architectures may be included. Feedback is welcome.
 
+## Dependencies per platform
+
+Use: any current browser on Linux, macOS or Windows, nothing to install. To run a copy locally,
+serve this folder with `python3 -m http.server` and open http://localhost:8000/.
+
+Rebuilding the icons (`tools/build_icons.sh`, below) needs a POSIX shell, Node, Python 3 with
+Pillow and `rsvg-convert`, on Linux or macOS. Not run on Windows: the script is `sh`.
+
+```
+# Fedora (on an Atomic desktop, inside a toolbox)
+sudo dnf install nodejs python3-pillow librsvg2-tools
+```
+
+```
+# Debian / Ubuntu
+sudo apt install nodejs python3-pil librsvg2-bin
+```
+
+```
+# macOS, Homebrew only
+brew install node python pillow librsvg
+```
+
 ## Distro icons
 
 Cards show each distro's own icon from `img/d/`, taken from its official site, and fall back to the family icon. `tools/build_icons.sh` rebuilds them and `js/icons.js`; look the set over afterwards and add any icon that is a host's or theme's default to `tools/icon-skip.txt`. The icons are the projects' own marks, shown only to identify them.

@@ -32,6 +32,7 @@
        (shared across *.carino.systems) > localStorage > Gold & Black. -->
   <meta name="theme-color" content="#050505" id="carinoThemeColor">
   <script>
+  // @license magnet:?xt=urn:btih:1f739d935676111cfff4b4693e3816e664797050&dn=gpl-3.0.txt GPL-3.0
   (function () {
     var d = document.documentElement, t = null;
     function pick(v) { return v === 'gold' ? 'gold' : (v === 'color' || v === 'colour') ? 'color' : null; }
@@ -44,6 +45,7 @@
     var meta = document.getElementById('carinoThemeColor');
     if (meta) meta.content = t === 'gold' ? '#050505' : (dark ? '#0e1420' : '#eef3fc');
   })();
+  // @license-end
   </script>
   <link rel="stylesheet" href="fonts/carino-fonts.css" />
   <link rel="stylesheet" href="carino-ui.css" />
@@ -181,6 +183,7 @@
       <p data-i18n>Your choices stay in this link, and your collection stays in this browser. Nothing is sent anywhere.</p>
       <p><a href="https://github.com/MiguelCarino/findmeadistro/issues" target="_blank" rel="noopener" data-i18n>Suggest a distro</a></p>
       <p data-i18n>Architectures are listed from each project's download page as best we know; tell us if one is wrong.</p>
+      <p><a href="jslicense.html" rel="jslicense" data-i18n>JavaScript licence information</a></p>
     </div>
     <div data-carino-licence hidden>
       <p data-i18n>Fork of Find Me A Linux Distro by KripC</p>

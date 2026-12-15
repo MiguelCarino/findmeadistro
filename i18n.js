@@ -7,6 +7,7 @@
 
 const I18N = {
     es: {
+        'JavaScript licence information': 'Información de licencias de JavaScript',
         'Find Me a Distro — A Random Linux or BSD Distro to Try': 'Find Me a Distro — Una distro Linux o BSD al azar para probar',
         'Late shift.': 'Turno nocturno.',
         'Good morning.': 'Buenos días.',
@@ -70,6 +71,7 @@ const I18N = {
         "Architectures are listed from each project's download page as best we know; tell us if one is wrong.": 'Las arquitecturas vienen de la página de descargas de cada proyecto, lo mejor que sabemos; avísanos si alguna está mal.',
     },
     'pt-BR': {
+        'JavaScript licence information': 'Informações de licença do JavaScript',
         'Find Me a Distro — A Random Linux or BSD Distro to Try': 'Find Me a Distro — Uma distro Linux ou BSD aleatória para experimentar',
         'Late shift.': 'Turno da madrugada.',
         'Good morning.': 'Bom dia.',
@@ -128,6 +130,7 @@ const I18N = {
         "Architectures are listed from each project's download page as best we know; tell us if one is wrong.": 'As arquiteturas vêm da página de download de cada projeto, até onde sabemos; avise se alguma estiver errada.',
     },
     ja: {
+        'JavaScript licence information': 'JavaScriptのライセンス情報',
         'Find Me a Distro — A Random Linux or BSD Distro to Try': 'Find Me a Distro — 試すLinux・BSDディストロをランダムに1つ',
         'Late shift.': '夜勤ですね。',
         'Good morning.': 'おはようございます。',
@@ -186,6 +189,7 @@ const I18N = {
         "Architectures are listed from each project's download page as best we know; tell us if one is wrong.": '対応CPUは各プロジェクトのダウンロードページをもとにした目安です。誤りがあればお知らせください。',
     },
     ru: {
+        'JavaScript licence information': 'Сведения о лицензиях JavaScript',
         'Find Me a Distro — A Random Linux or BSD Distro to Try': 'Find Me a Distro — случайный дистрибутив Linux или BSD, чтобы попробовать',
         'Late shift.': 'Ночная смена.',
         'Good morning.': 'Доброе утро.',

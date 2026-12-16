@@ -7,6 +7,7 @@
 
 const I18N = {
     es: {
+        'JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.': 'JavaScript: cada script que ejecuta esta página es software libre, listado con su licencia y su código fuente para GNU LibreJS.',
         'Find Me a Distro — A Random Linux or BSD Distro to Try': 'Find Me a Distro — Una distro Linux o BSD al azar para probar',
         'Late shift.': 'Turno nocturno.',
         'Good morning.': 'Buenos días.',
@@ -70,6 +71,7 @@ const I18N = {
         "Architectures are listed from each project's download page as best we know; tell us if one is wrong.": 'Las arquitecturas vienen de la página de descargas de cada proyecto, lo mejor que sabemos; avísanos si alguna está mal.',
     },
     'pt-BR': {
+        'JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.': 'JavaScript: cada script que esta página executa é software livre, listado com sua licença e seu código-fonte para o GNU LibreJS.',
         'Find Me a Distro — A Random Linux or BSD Distro to Try': 'Find Me a Distro — Uma distro Linux ou BSD aleatória para experimentar',
         'Late shift.': 'Turno da madrugada.',
         'Good morning.': 'Bom dia.',
@@ -128,6 +130,7 @@ const I18N = {
         "Architectures are listed from each project's download page as best we know; tell us if one is wrong.": 'As arquiteturas vêm da página de download de cada projeto, até onde sabemos; avise se alguma estiver errada.',
     },
     ja: {
+        'JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.': 'JavaScript：このページが実行するスクリプトはすべて自由ソフトウェアです。GNU LibreJS 向けに、それぞれのライセンスとソースを掲載しています。',
         'Find Me a Distro — A Random Linux or BSD Distro to Try': 'Find Me a Distro — 試すLinux・BSDディストロをランダムに1つ',
         'Late shift.': '夜勤ですね。',
         'Good morning.': 'おはようございます。',
@@ -186,6 +189,7 @@ const I18N = {
         "Architectures are listed from each project's download page as best we know; tell us if one is wrong.": '対応CPUは各プロジェクトのダウンロードページをもとにした目安です。誤りがあればお知らせください。',
     },
     ru: {
+        'JavaScript: every script this page runs is free software, listed with its licence and source for GNU LibreJS.': 'JavaScript: все скрипты этой страницы — свободные программы; их лицензии и исходный код перечислены для GNU LibreJS.',
         'Find Me a Distro — A Random Linux or BSD Distro to Try': 'Find Me a Distro — случайный дистрибутив Linux или BSD, чтобы попробовать',
         'Late shift.': 'Ночная смена.',
         'Good morning.': 'Доброе утро.',

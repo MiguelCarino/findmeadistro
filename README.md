@@ -2,7 +2,7 @@
 
 **[Find yours →](https://distro.carino.systems/)** — runs in your browser.
 
-[Find Me A Distro](https://distro.moe), or **FMAD** for short, is a gacha-style pull for Unix/GNU+Linux distributions. Set your pool (families, the chips a distro runs on, and whether discontinued projects count) and pull one at random, with a link to its site. Every distro in the pool has the same chance: the stars (Common, Rare, Relic) only say how well known a distro is, and the page shows the odds. The pool and the pick are kept in the link so a result can be shared; the collection of distros you have pulled stays in your browser. This is a fork from [Find Me a Linux Distro](https://github.com/KripC2160/findmealinuxdistro) by [KripC2160](https://github.com/KripC2160/).
+[Find Me A Distro](https://distro.moe), or **FMAD** for short, is a browsable list of Linux and BSD distributions and other open operating systems. Narrow it by family, by the chips a system runs on and by whether discontinued projects count; open a system to read its sheet, or let **Surprise me** pick one at random. Mark the ones you like as favourites, and compare up to three side by side. The filters, the open sheet and the comparison are kept in the link so any view can be shared; favourites stay in your browser. This is a fork from [Find Me a Linux Distro](https://github.com/KripC2160/findmealinuxdistro) by [KripC2160](https://github.com/KripC2160/).
 
 ![randomdistrofaviconbig](https://raw.githubusercontent.com/MiguelCarino/Depot/refs/heads/main/NonFree/ICO/distromoe.png)
 
@@ -31,9 +31,16 @@ sudo apt install nodejs python3-pil librsvg2-bin
 brew install node python pillow librsvg
 ```
 
+## The data
+
+- `js/handlelink.js` is the catalogue: every system's link, name, chips and family.
+- `js/sheets.js` holds what is known beyond that. `SHEETS` has one sheet per system (what it is, its defaults, the package commands to know, versions, the project and its founder); `PKG_SITES` links to where a system's packages can be searched. The fields are described at the top of the file.
+- A system with no sheet shows what the catalogue holds and lists what is still to write. A sheet marked `draft: true` was written from memory and says so on the page until someone checks it against the project's own site.
+- Versions go stale within weeks, so each sheet records when and from where they were read.
+
 ## Distro icons
 
-Cards show each distro's own icon from `img/d/`, taken from its official site, and fall back to the family icon. `tools/build_icons.sh` rebuilds them and `js/icons.js`; look the set over afterwards and add any icon that is a host's or theme's default to `tools/icon-skip.txt`. The icons are the projects' own marks, shown only to identify them.
+The list and the sheets show each distro's own icon from `img/d/`, taken from its official site, and fall back to the family icon. `tools/build_icons.sh` rebuilds them and `js/icons.js`; look the set over afterwards and add any icon that is a host's or theme's default to `tools/icon-skip.txt`. The icons are the projects' own marks, shown only to identify them.
 
 ## Licensing
 

@@ -34,11 +34,11 @@ var links = {
             { url: "https://neon.kde.org/", name: "KDE neon", tier: "common" },
             { url: "https://www.linuxliteos.com/", name: "Linux Lite" },
             { url: "https://www.bodhilinux.com/", name: "Bodhi Linux" },
-            { url: "https://www.netrunner.com/", name: "Netrunner" }, // Will become EOL if no Debian 13 version is released in December 2026
+            { url: "https://www.netrunner.com/", name: "Netrunner" }, // 26 "Twilight", Apr 2026
             { url: "https://www.gooroom.kr/", name: "Gooroom" },
             { url: "https://trisquel.info/", name: "Trisquel", cpu: "x64 arm ppc" },
             { url: "https://peppermintos.com/", name: "Peppermint OS" },
-            { url: "https://www.slax.org/", name: "Slax" }, //Running on Slackware or Debian 12, will reach EOL in 2026 if no Debian Trixie version is released
+            { url: "https://www.slax.org/", name: "Slax" }, // Debian and Slackware editions; site shows Slax 2026
             { url: "https://mxlinux.org/", name: "MX Linux", cpu: "x64 x86 arm", tier: "common" },
             { url: "https://www.bandshed.net/avlinux/", name: "AV Linux" }, //Based on MX Linux, oriented for music production
             { url: "https://bosslinux.in/", name: "BOSS Linux" },
@@ -47,7 +47,6 @@ var links = {
             { url: "https://www.devuan.org/", name: "Devuan", cpu: "x64 x86 arm ppc" },
             { url: "https://www.deepin.org/en/", name: "deepin", cpu: "x64 arm riscv", tier: "common" },
             { url: "https://www.crunchbangplusplus.org/", name: "CrunchBang++" },
-            { url: "https://getsol.us/", name: "Solus", tier: "common" },
             { url: "https://armbian.com", name: "Armbian", cpu: "arm riscv x64" },
             { url: "https://qntm.org/suicide", name: "Suicide Linux" }, //It's a concept, pretty much you can install it as a package or a container
             { url: "https://ferenos.weebly.com/", name: "Feren OS" },
@@ -108,10 +107,18 @@ var links = {
             { url: "https://mobian-project.org/", name: "Mobian", cpu: "arm x64" }, // Debian for phones; Oct 2025
             { url: "https://www.bunsenlabs.org/", name: "BunsenLabs Linux", cpu: "x64 x86" }, // Carbon, Feb 2026
             { url: "https://astralinux.ru/en/software-services/os/", name: "Astra Linux" }, // 1.8.4 Nov 2025
-            { url: "https://www.endlessos.org/os", name: "Endless OS", cpu: "x64 arm" }, // Endless OS 6 maintained, 7 in development (Jan 2026)
+            { url: "https://endlessglobal.com/foundation/access/operating-system", name: "Endless OS", cpu: "x64 arm" }, // endlessos.org now redirects here; checked Dec 2026
             { url: "https://solydxk.com/", name: "SolydXK" }, // 13-202603, Mar 2026
             { url: "https://www.kanotix.org/", name: "Kanotix", cpu: "x86 x64" }, // Slowfire 2024; Towelfire preview 2025
             { url: "http://www.damnsmalllinux.org/", name: "Damn Small Linux", cpu: "x86" }, // Revived as DSL 2024
+            { url: "https://regolith-desktop.com/", name: "Regolith", cpu: "x64 arm" }, // Ubuntu/Debian with an i3/Sway desktop; active again, status update Sep 2026
+            { url: "https://yunohost.org/", name: "YunoHost", cpu: "x64 arm" }, // Debian based, for hosting your own services
+            { url: "https://clonezilla.org/", name: "Clonezilla Live", cpu: "x64 x86 arm" }, // Disk imaging and cloning live system
+            { url: "https://rescuezilla.com/", name: "Rescuezilla" }, // Ubuntu based, a graphical front to Clonezilla images
+            { url: "https://www.finnix.org/", name: "Finnix", cpu: "x64 arm" }, // Small Debian live system for sysadmins
+            { url: "https://vyos.io/", name: "VyOS", cpu: "x64 arm" }, // Debian based router and firewall OS
+            { url: "https://osmc.tv/", name: "OSMC", cpu: "arm" }, // Debian based media centre around Kodi
+            { url: "https://www.debian.org/ports/hurd/", name: "Debian GNU/Hurd", cpu: "x64 x86" }, // Debian on the GNU Hurd kernel instead of Linux
         ], // debian links
         3: [
             { url: "https://archlinux.org/", name: "Arch Linux", tier: "common" },
@@ -147,6 +154,9 @@ var links = {
             { url: "https://shani.dev/", name: "ShaniOS" }, // Immutable Arch, blue/green roots; Jan 2026
             { url: "https://www.blackarch.org/", name: "BlackArch Linux" }, // Rolling; repo active Oct 2026
             { url: "https://github.com/The-LainOS-Project/LainOS", name: "LainOS" }, // 2025.11.17 stable; lainos.dev no longer resolves
+            { url: "https://archlinuxarm.org/", name: "Arch Linux ARM", cpu: "arm" }, // The ARM port of Arch
+            { url: "https://archlinux32.org/", name: "Arch Linux 32", cpu: "x86" }, // Keeps Arch going on 32-bit PCs
+            { url: "https://web.obarun.org/", name: "Obarun" }, // Arch based, no systemd: its own 66 init tools; active Nov 2026
         ], // arch links
         4: [
             { url: "https://www.gentoo.org/", name: "Gentoo Linux", cpu: "x64 x86 arm riscv ppc", tier: "common" },
@@ -181,7 +191,7 @@ var links = {
             { url: "https://getaurora.dev/", name: "Aurora" }, //Ublue (Fedora atomica) based
             { url: "https://projectbluefin.io/", name: "Bluefin" }, //Ublue (Fedora atomica) based
             { url: "https://bazzite.gg/", name: "Bazzite", tier: "common" }, //Ublue (Fedora atomica) based
-            { url: "https://oreonproject.org/", name: "Oreon" }, //RHEL based with added tweaks
+            { url: "https://oreonhq.com/", name: "Oreon" }, // RHEL based with added tweaks; oreonproject.org redirects here
             { url: "https://rakuos.org/", name: "RakuOS" }, //Fedora Atomic based, dnf package overlays; Origami Linux merged into it
             { url: "https://github.com/vojtapolasek/vojtux", name: "Vojtux" }, //Fedora with tweaks aimed for aimed at visually impaired users. Purpose of the distro is to contribute such tweaks to Fedora itself.
             { url: "https://ultramarine-linux.org/", name: "Ultramarine Linux", cpu: "x64 arm" }, //Fedora based with codecs and Flathub set up, actively released
@@ -192,6 +202,8 @@ var links = {
             { url: "https://aws.amazon.com/linux/amazon-linux-2023/", name: "Amazon Linux", cpu: "x64 arm", tier: "common" }, // AWS cloud OS (AL2023)
             { url: "https://openanolis.cn/", name: "Anolis OS", cpu: "x64 arm riscv" }, // Alibaba-led CentOS successor; 23.x 2025
             { url: "https://redos.red-soft.ru/", name: "RED OS", cpu: "x64 arm" }, // Russian certified RPM distro; 2025
+            { url: "https://fedoraproject.org/coreos/", name: "Fedora CoreOS", cpu: "x64 arm" }, // Self-updating container host
+            { url: "https://www.nethserver.org/", name: "NethServer" }, // Small business server, now built on Rocky Linux and Debian
         ], // fedora links
         6: [
             { url: "https://www.suse.com/", name: "SUSE Linux Enterprise", cpu: "x64 arm ppc", tier: "common" },
@@ -223,7 +235,6 @@ var links = {
             { url: "https://nomadbsd.org/", name: "NomadBSD" },
             { url: "https://hellosystem.github.io/", name: "helloSystem" },
             { url: "https://ravynos.com/", name: "ravynOS" },
-            { url: "https://chimera-linux.org/", name: "Chimera Linux", cpu: "x64 arm riscv ppc" },
             { url: "https://fuguita.org/", name: "FuguIta", cpu: "x64 x86 arm" },
             { url: "https://opnsense.org/", name: "OPNsense", tier: "common" }, //firewall distro based on hardenedBSD, which is freebsd-based
             { url: "https://hardenedbsd.org/", name: "HardenedBSD" }, //FreeBSD fork with exploit mitigations, the base OPNsense came from
@@ -255,7 +266,7 @@ var links = {
             { url: "https://github.com/microsoft/azurelinux", name: "Azure Linux", cpu: "x64 arm" },
             { url: "https://omnios.org/", name: "OmniOS" },
             { url: "https://asterinas.github.io/", name: "Asterinas", cpu: "x64 riscv" }, //Rust based, framekernel and Linux ABI compatible
-            { url: "https://t2sde.org/", name: "T2 SDE", cpu: "x64 x86 arm riscv ppc" }, //T2 SDE (System Development Environment), build system for Linux distributions
+            { url: "https://t2linux.com/", name: "T2 SDE", cpu: "x64 x86 arm riscv ppc" }, // T2 SDE, build system and distro; 26.6 "Mythos" Jun 2026; t2sde.org redirects here
             { url: "https://aerynos.com/", name: "AerynOS" }, //Formerly Serpent OS, independent with the moss package manager
             { url: "https://os.gnome.org/", name: "GNOME OS" }, //GNOME's own image based reference OS
             { url: "https://nura.eco/", name: "Nura", cpu: "arm x64" }, //Alpine based, ten years of updates for old phones (was postmarketOS, renamed Sep 2026)
@@ -268,7 +279,7 @@ var links = {
             { url: "https://www.haiku-os.org/", name: "Haiku", cpu: "x64 x86", tier: "common" }, // BeOS successor; R1/beta6 Aug 2026
             { url: "https://openwrt.org/", name: "OpenWrt", cpu: "x64 x86 arm riscv ppc", tier: "common" }, // Router/embedded; 25.12 Mar 2026
             { url: "https://www.linuxfromscratch.org/", name: "Linux From Scratch", tier: "common" }, // 13.0 Mar 2026
-            { url: "https://www.talos.dev/", name: "Talos Linux", cpu: "x64 arm" }, // Immutable Kubernetes OS; 1.14 Aug 2026
+            { url: "https://www.siderolabs.com/talos-linux", name: "Talos Linux", cpu: "x64 arm" }, // Immutable Kubernetes OS; talos.dev redirects here
             { url: "https://libreelec.tv/", name: "LibreELEC", cpu: "x64 arm", tier: "common" }, // Kodi appliance; 12.2
             { url: "https://www.ipfire.org/", name: "IPFire", cpu: "x64 arm" }, // Firewall; core204 Oct 2026
             { url: "https://sailfishos.org/", name: "Sailfish OS", cpu: "arm" }, // Jolla mobile; 5.x 2026
@@ -278,9 +289,36 @@ var links = {
             { url: "https://muos.dev/", name: "muOS", cpu: "arm" }, // Handheld firmware; 2601.1 Jan 2026
             { url: "https://aosc.io/", name: "AOSC OS", cpu: "x64 arm riscv ppc" }, // Independent, strong on RISC-V/LoongArch; Oct 2026
             { url: "https://www.tribblix.org/", name: "Tribblix" }, // illumos; m40 Jun 2026
-            { url: "https://www.smartos.org/", name: "SmartOS" }, // illumos hypervisor; Sep 2026
+            { url: "https://tritoncloud.io/smartos", name: "SmartOS" }, // illumos hypervisor; smartos.org redirects here
             { url: "https://blankon.id/", name: "BlankOn", cpu: "x64 x86" }, // Revived; 26.09 in 2026
             { url: "http://www.lunar-linux.org/", name: "Lunar Linux", cpu: "x86 x64" }, // Rolling; moonbase active Oct 2026
+            { url: "https://getsol.us/", name: "Solus", tier: "common" }, // Independent (eopkg), not Debian based
+            { url: "https://chimera-linux.org/", name: "Chimera Linux", cpu: "x64 arm riscv ppc" }, // Linux kernel with a FreeBSD userland, musl and LLVM: independent, not a BSD
+            { url: "https://pisilinux.org/", name: "Pisi Linux" }, // Turkish, independent, the PiSi package manager; updates Nov 2026
+            { url: "https://www.adelielinux.org/", name: "Adélie Linux", cpu: "x64 x86 arm ppc" }, // Independent, musl, wide hardware support
+            { url: "https://www.exherbo.org/", name: "Exherbo" }, // Source based, for developers
+            { url: "https://www.nutyx.org/en/", name: "NuTyX" }, // Independent, built from Linux From Scratch, the cards package manager
+            { url: "https://github.com/vmware/photon", name: "Photon OS", cpu: "x64 arm" }, // VMware container host
+            { url: "https://bottlerocket.dev/", name: "Bottlerocket", cpu: "x64 arm" }, // AWS container host, image based
+            { url: "https://www.home-assistant.io/installation/", name: "Home Assistant OS", cpu: "x64 arm" }, // Appliance OS for Home Assistant
+            { url: "https://coreelec.org/", name: "CoreELEC", cpu: "arm" }, // Kodi appliance for Amlogic boxes, a LibreELEC fork
+            { url: "https://lineageos.org/", name: "LineageOS", cpu: "arm", tier: "common" }, // Android without Google, for phones and tablets
+            { url: "https://grapheneos.org/", name: "GrapheneOS", cpu: "arm", tier: "common" }, // Hardened Android for Pixel phones
+            { url: "https://e.foundation/", name: "/e/OS", cpu: "arm" }, // De-Googled Android from the e Foundation
+            { url: "https://blissos.org/", name: "Bliss OS" }, // Android for PCs
+            { url: "https://reactos.org/", name: "ReactOS", cpu: "x64 x86", tier: "common" }, // Open source OS that runs Windows programs and drivers
+            { url: "https://www.freedos.org/", name: "FreeDOS", cpu: "x86", tier: "common" }, // Open source DOS
+            { url: "https://serenityos.org/", name: "SerenityOS", cpu: "x64 arm riscv" }, // Written from scratch, 1990s look
+            { url: "https://9front.org/", name: "9front", cpu: "x64 x86 arm" }, // The living fork of Plan 9
+            { url: "https://kolibrios.org/en/", name: "KolibriOS", cpu: "x86" }, // Written in assembly, fits on a floppy
+            { url: "https://genode.org/download/sculpt", name: "Sculpt OS", cpu: "x64 arm" }, // Genode based, microkernel; 26.10
+            { url: "https://aros.sourceforge.io/", name: "AROS", cpu: "x64 x86 arm ppc retro" }, // Open source AmigaOS reimplementation
+            { url: "https://www.riscosopen.org/", name: "RISC OS", cpu: "arm" }, // The Acorn OS, open source since 2018
+            { url: "https://www.inferno-os.org/", name: "Inferno", cpu: "x86 arm" }, // Distributed OS from the Plan 9 line
+            { url: "https://toaruos.org/", name: "ToaruOS", cpu: "x64 arm" }, // Hobby OS written from scratch; PonyOS is built on it
+            { url: "https://managarm.org/", name: "Managarm", cpu: "x64 arm riscv" }, // Asynchronous microkernel OS that runs Linux software
+            { url: "https://fuchsia.dev/", name: "Fuchsia", cpu: "x64 arm" }, // Google's open source OS on the Zircon kernel
+            { url: "https://www.dilos.org/", name: "DilOS" }, // illumos with Debian packaging
         ] // other links
     },
     eol: {
@@ -293,7 +331,7 @@ var links = {
             { url: "https://archiveos.org/handy/", name: "HandyLinux", cpu: "x86 x64" },
             { url: "https://archiveos.org/kurumin/", name: "Kurumin", cpu: "x86" },
             { url: "https://archiveos.org/sabily/", name: "Sabily", cpu: "x86 x64" },
-            { url: "https://www.nova.cu/", name: "Nova", cpu: "x86 x64" },
+            { url: "https://archiveos.org/nova/", name: "Nova", cpu: "x86 x64" }, // Cuban state distro; nova.cu does not answer
             { url: "https://archiveos.org/cub/", name: "Cub Linux", cpu: "x64 x86" },
             { url: "https://archiveos.org/max/", name: "MAX", cpu: "x86 x64" },
             { url: "https://sites.google.com/site/poseidonlinux/Home", name: "Poseidon Linux", cpu: "x86 x64" },
@@ -307,27 +345,32 @@ var links = {
             { url: "https://archiveos.org/bellaos/", name: "BellaOS" },
             { url: "https://archiveos.org/blackaudit/", name: "BlackAudit" },
             { url: "https://archiveos.org/bubuntu/", name: "Bubuntu" },
-            { url: "http://environmentalomics.org/bio-linux/", name: "Bio-Linux" },
+            { url: "https://archiveos.org/biolinux/", name: "Bio-Linux" }, // environmentalomics.org no longer resolves
             { url: "https://archiveos.org/black-lab/", name: "Black Lab Linux", cpu: "x64 x86" },
-            { url: "https://www.caelinux.com/CMS3/", name: "CAELinux" },
+            { url: "https://web.archive.org/web/2023/https://www.caelinux.com/CMS3/", name: "CAELinux" }, // caelinux.com is now an empty WordPress site
             { url: "https://archiveos.org/ubuntu-satanic/", name: "Ubuntu Satanic Edition", cpu: "x86 x64" }, //not sure if this distro has book of sin included
             { url: "https://archiveos.org/caixa-magica/", name: "Caixa Mágica", cpu: "x86 x64" },
             { url: "https://archiveos.org/delix/", name: "Delix", cpu: "x86" },
             { url: "https://archiveos.org/muriqui/", name: "Muriqui", cpu: "x86" },
             { url: "https://www.jolicloud.com/jolios/", name: "Joli OS", cpu: "x86" },
-            { url: "https://www.backslashlinux.com/", name: "Backslash Linux" },
+            { url: "https://archiveos.org/backslash/", name: "Backslash Linux" }, // backslashlinux.com lapsed and now redirects to an unrelated site: never link it
             { url: "https://lxle.net/", name: "LXLE", cpu: "x86 x64" },
             { url: "https://amog-os.github.io/", name: "AmogOS" }, //ඞ sus
-            { url: "https://github.com/theVakhovskeIsTaken/holoiso", name: "HoloISO" },//Latest release in 2024
+            { url: "https://web.archive.org/web/2024/https://github.com/theVakhovskeIsTaken/holoiso", name: "HoloISO" }, // Latest release in 2024; the repository is gone
             { url: "https://galliumos.org/", name: "GalliumOS" }, //EOL - Last release from 2019
             { url: "https://spirallinux.github.io/", name: "SpiralLinux", cpu: "x64 x86" }, //EOL - No new releases since 2023
-            { url: "https://regolith-linux.org/", name: "Regolith Linux", cpu: "x64 arm" }, // EOL - Last version from 2021
             { url: "http://ubuntuce.com/", name: "Ubuntu Christian Edition", cpu: "x86" }, // EOL - Last release from 2022
             { url: "https://cutefish-ubuntu.github.io/", name: "CutefishOS" }, //Still based on 22.04, no recent releases
             { url: "https://kaisenlinux.org/", name: "Kaisen Linux" }, // 3.0 (Aug 2025) declared the final release
             { url: "https://www.supergrubdisk.org/rescatux/", name: "Rescatux", cpu: "x64 x86" }, // Last release 0.74, Nov 2021
             { url: "https://www.omoikane.co.jp/product/", name: "Omoikane GNU/Linux" }, // Gone from the vendor page; successor ARMA 4.0 (2020) was the last
             { url: "http://www.linuxmce.org/", name: "LinuxMCE", cpu: "x64 x86" }, // Site down for maintenance, last stable 1404 (Ubuntu 14.04)
+            { url: "https://archiveos.org/crunchbang/", name: "CrunchBang", cpu: "x64 x86" }, // 2008-2015, Openbox on Debian; BunsenLabs and CrunchBang++ carry on. crunchbang.org is not the original project
+            { url: "https://archiveos.org/corel/", name: "Corel Linux", cpu: "x86" }, // 1999-2001, became Xandros
+            { url: "https://archiveos.org/xandros/", name: "Xandros", cpu: "x86" }, // The Corel Linux successor
+            { url: "https://archiveos.org/linspire/", name: "Linspire", cpu: "x86 x64" }, // Was Lindows
+            { url: "https://archiveos.org/gnewsense/", name: "gNewSense", cpu: "x64 x86" }, // FSF-endorsed, last release 2016
+            { url: "https://archiveos.org/mythbuntu/", name: "Mythbuntu", cpu: "x64 x86" }, // Ubuntu for MythTV, ended 2016
         ], // eol debian links
         3: [
             { url: "https://archbox-linux.github.io/", name: "ArchBox Linux" },
@@ -337,13 +380,14 @@ var links = {
             { url: "https://archiveos.org/antergos/", name: "Antergos" },
             { url: "https://archiveos.org/chakra/", name: "Chakra" }, //https://www.chakralinux.org/
             { url: "http://justbrowsinglinux.com/", name: "JustBrowsing" }, //Cool but last release was in 2014
-            { url: "https://www.frugalware.org/", name: "Frugalware Linux", cpu: "x64 x86" }, //EOL - Last version from 2016
-            { url: "https://arcolinux.com/", name: "ArcoLinux" }, //Project has been ended by author
+            { url: "https://archiveos.org/frugalware/", name: "Frugalware Linux", cpu: "x64 x86" }, // EOL - Last version from 2016; frugalware.org no longer resolves
+            { url: "https://web.archive.org/web/2024/https://arcolinux.com/", name: "ArcoLinux" }, // Ended by its author in 2025; the domain no longer resolves
             { url: "https://archhurd.org/", name: "Arch Hurd", cpu: "x86" }, //EOL - Arch based on GNUHurd. Last version from 2018.
-            { url: "https://exodia-os.github.io/", name: "Exodia OS" }, //EOL - No new release since 2024 (Arch based distro for cibersecurity)
-            { url: "https://arcolinuxb.com/", name: "ArcoLinuxB" }, //Project has been ended by author
+            { url: "https://exodiaos.com/", name: "Exodia OS" }, // No new release since 2024 (Arch based, for cybersecurity); site moved here
+            { url: "https://web.archive.org/web/2024/https://arcolinuxb.com/", name: "ArcoLinuxB" }, // Ended by its author in 2025; the domain no longer resolves
             { url: "https://getcryst.al/", name: "Crystal Linux" }, // Sunset Jan 2026
             { url: "https://github.com/SteamFork", name: "SteamFork" }, // Archived Apr 2025
+            { url: "https://archiveos.org/apricity/", name: "Apricity OS" }, // 2015-2017
         ], // eol arch links
         4: [
             { url: "https://archiveos.org/vlos/", name: "VLOS", cpu: "x86" },
@@ -356,6 +400,7 @@ var links = {
             { url: "https://archiveos.org/bitdefender/", name: "BitDefender Rescue CD", cpu: "x86" },
             { url: "https://liguros.gitlab.io/", name: "LiGurOS" }, //EOL - Last release from 2020
             { url: "https://www.funtoo.org/", name: "Funtoo Linux" }, // Ended Jul 2024
+            { url: "https://archiveos.org/sabayon/", name: "Sabayon" }, // Became MocaccinoOS in 2020
         ], // eol gentoo links
         5: [
             { url: "https://archiveos.org/redstar/", name: "Red Star OS", cpu: "x86" }, //RedStarOS's website's inactive directory is called www.naenara.com.kp/en/kcc/ and naenara in korea means my country (내나라) pretty creative I guess
@@ -367,10 +412,13 @@ var links = {
             { url: "https://archiveos.org/startcom/", name: "StartCom Linux", cpu: "x86" },
             { url: "https://scientificlinux.org/", name: "Scientific Linux", cpu: "x64 x86" }, //Reached EOL on June 30, 2024
             { url: "https://sourceforge.net/projects/xange/", name: "sourceforge.net/projects/xange", cpu: "x86" }, //EOL - Latest release from 2023
-            { url: "https://risi.io/", name: "risiOS" }, //Dead website
+            { url: "https://web.archive.org/web/2023/https://risi.io/", name: "risiOS" }, // Site certificate no longer matches
             { url: "https://www.clearos.com/", name: "ClearOS" }, //Small business server distro, discontinued and website gone
-            { url: "https://img.cs.montana.edu/linux/montanalinux/", name: "Montana Linux", cpu: "x86" }, //Montana Linux, university respin, host no longer answers
+            { url: "https://web.archive.org/web/2020/https://img.cs.montana.edu/linux/montanalinux/", name: "Montana Linux", cpu: "x86" }, // University respin, host no longer answers
             { url: "https://euro-linux.com/", name: "EuroLinux", cpu: "x64 arm" }, // EOL Oct 2024
+            { url: "https://archiveos.org/mandriva/", name: "Mandriva Linux", cpu: "x64 x86" }, // Was Mandrake; Mageia and OpenMandriva carry on
+            { url: "https://archiveos.org/korora/", name: "Korora", cpu: "x64 x86" }, // Fedora remix, last release 2017
+            { url: "https://archiveos.org/fuduntu/", name: "Fuduntu", cpu: "x64 x86" }, // Fedora fork, 2010-2013
         ], // eol fedora links
         6: [
             { url: "https://archiveos.org/united/", name: "United Linux", cpu: "x86" },
@@ -386,11 +434,11 @@ var links = {
             { url: "https://archiveos.org/topologilinux/", name: "Topologilinux", cpu: "x86" },
             { url: "https://archiveos.org/rivendell/", name: "Rivendell", cpu: "x86" },
             { url: "https://www.supergamer.x10host.com/", name: "SuperGamer", cpu: "x86" }, //EOL - Latest release from 2016
-            { url: "https://www.freenix.net/", name: "freenix.net", cpu: "x86" }, //EOL - No working link or repo (Slackware with non-free packages)
+            { url: "https://web.archive.org/web/2017/http://freenix.net/", name: "freenix.net", cpu: "x86" }, // EOL - Slackware with non-free packages; the live site has a broken certificate
             { url: "https://www.absolutelinux.org/", name: "Absolute Linux" }, // Discontinued Jan 2025
         ], // eol slack links
         8: [
-            { url: "https://www.trueos.org/", name: "TrueOS" }, //Was PC-BSD, discontinued in 2020, the notice explains why
+            { url: "https://www.truenas.com/trueos-discontinuation/", name: "TrueOS" }, // Was PC-BSD, discontinued in 2020, the notice explains why
             { url: "https://nextbsd.org/", name: "NextBSD" }, //FreeBSD fork with Mach and launchd, abandoned
             { url: "https://sourceforge.net/projects/desktopbsd/", name: "DesktopBSD", cpu: "x86 x64" }, //DesktopBSD, FreeBSD for the desktop, long dead
             { url: "https://www.truenas.com/truenas-core/", name: "TrueNAS CORE" }, // Final release 13.3-U1.2, Apr 2025
@@ -410,11 +458,18 @@ var links = {
             { url: "https://nakst.gitlab.io/essence", name: "Essence" }, //EOL - Last release from 2023
             { url: "https://www.dragora.org/", name: "Dragora", cpu: "x86 x64" }, //EOL - Latest release from 2023
             { url: "http://www.mklinux.org/", name: "MkLinux", cpu: "ppc" }, // EOL - Latest release from 2009
-            { url: "https://clearlinux.org/", name: "Clear Linux OS" }, //Discontinued by Intel in July 2025
-            { url: "https://cb-linux.github.io/breath/", name: "Breath", cpu: "x64 arm" }, //EOL
+            { url: "https://archiveos.org/clear/", name: "Clear Linux OS" }, // Discontinued by Intel in July 2025; clearlinux.org no longer resolves
+            { url: "https://web.archive.org/web/2023/https://cb-linux.github.io/breath/", name: "Breath", cpu: "x64 arm" }, // EOL; site and repository are gone
             { url: "https://k1ss.org/install", name: "KISS Linux" }, //EOL - No updates since 2020
             { url: "https://www.foresightlinux.org/", name: "Foresight Linux", cpu: "x86 x64" }, //EOL - Last release from 2013
             { url: "https://github.com/JustEnoughLinuxOS", name: "JELOS", cpu: "arm" }, // Ended 2024; team moved to ROCKNIX
+            { url: "https://archiveos.org/sls/", name: "Softlanding Linux System", cpu: "x86" }, // 1992, the first full distro; Slackware began as its cleanup
+            { url: "https://archiveos.org/yggdrasil/", name: "Yggdrasil", cpu: "x86" }, // 1992, the first live CD distro
+            { url: "https://archiveos.org/opensolaris/", name: "OpenSolaris", cpu: "x64 x86" }, // 2008-2010; illumos and OpenIndiana carry on
+            { url: "https://archiveos.org/moblin/", name: "Moblin", cpu: "x86" }, // Intel's netbook Linux, merged into MeeGo
+            { url: "https://archiveos.org/meego/", name: "MeeGo", cpu: "x86 arm" }, // Nokia and Intel, 2010-2011; Sailfish OS descends from it
+            { url: "https://archiveos.org/minix/", name: "MINIX", cpu: "x86 arm" }, // Tanenbaum's teaching OS; no release since 2014
+            { url: "https://templeos.org/", name: "TempleOS" }, // Terry Davis's OS; he died in 2018
         ] // eol other links
     }
 };

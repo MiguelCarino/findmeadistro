@@ -35,8 +35,9 @@ brew install node python pillow librsvg
 
 - `js/handlelink.js` is the catalogue: every system's link, name, chips and family.
 - `js/sheets.js` holds what is known beyond that. `SHEETS` has one sheet per system (what it is, its defaults, the package commands to know, versions, the project and its founder); `PKG_SITES` links to where a system's packages can be searched. The fields are described at the top of the file.
-- A system with no sheet shows what the catalogue holds and lists what is still to write. A sheet marked `draft: true` was written from memory and says so on the page until someone checks it against the project's own site.
-- Versions go stale within weeks, so each sheet records when and from where they were read.
+- `data/sheets.json` holds the sheets for every other system, researched in December 2026 from each project's own site, Wikipedia and the news. `tools/build_sheets.py` turns it into `js/sheets-more.js`; a sheet in `js/sheets.js` wins over one there. Edit the JSON, never the generated file.
+- A sheet marked `draft: true` was not checked against the project's own site (its facts come from Wikipedia, the news or memory) and says so on the page until someone checks it.
+- Versions go stale within weeks, so each sheet records when and from where they were read. A sheet with `"repo"` (a [Repology](https://repology.org/) repository, such as `debian_13`) gets its versions from there: `python3 tools/build_sheets.py --fetch` reads them again (about two minutes, one request a second) and rebuilds.
 
 ## Distro icons
 

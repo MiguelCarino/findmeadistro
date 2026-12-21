@@ -6,8 +6,8 @@
 // is optional; what is missing shows as "Not recorded" and counts against the
 // sheet's "n / m facts". A value is a string, or [value, small print], or
 // [1-3, word] for how hard it is to install.
-//   draft: true     the facts were written from memory and not yet checked
-//                   against the project's own site: the sheet says so.
+//   draft: true     the facts were not checked against the project's own site
+//                   (its facts come from Wikipedia, the news or memory): the sheet says so.
 //   checked         the month the sheet was last checked, YYYY-MM.
 //   versions        go stale in weeks: `asof` and `src` say when and from
 //                   where; `real: false` marks approximate ones. Each entry is

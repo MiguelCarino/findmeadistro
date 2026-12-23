@@ -1,7 +1,7 @@
 /* Find Me a Distro, on top of carino-ui.css (tokens and components come from
-   there; nothing here redefines them). One screen: the list (left) and a
-   sheet or a comparison (right). The filters open from a button. The page
-   never scrolls; each column scrolls inside itself. */
+   there; nothing here redefines them). Two screens: the pool panel with one
+   button, then a sheet or a comparison under a slim bar. Search by name opens
+   over the page. The page never scrolls; the sheet scrolls inside itself. */
 
 .finder { display: grid; background: var(--stage-grad); }
 
@@ -69,17 +69,8 @@
 .seg-btn[aria-pressed="true"] { background: var(--accent); color: #050505; }
 .lo-close { display: none; }
 
-.finder { grid-template-columns: minmax(240px, 272px) minmax(0, 1fr); }
-/* the filters open from a button, so the sheet gets their column */
-.finder .loadout { display: none; position: absolute; top: 0; bottom: 0; left: 272px; width: 284px; z-index: 30; padding: 16px 14px; gap: 14px; background: var(--bg-card); border-right: 1px solid var(--accent-dim); box-shadow: 30px 0 60px rgba(0,0,0,.6); }
-.finder.filters-open .loadout { display: flex; }
-.filters-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-faint); }
 
 /* ---------- the list ---------- */
-.dlist { min-height: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px 12px 0; border-right: 1px solid var(--border); }
-.dl-top { display: flex; gap: 8px; }
-.dl-top .btn-primary { flex: 1; justify-content: center; }
-.dl-top .kbd { background: rgba(0,0,0,.18); border-color: rgba(0,0,0,.25); color: inherit; }
 .dl-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .dl-tabs .seg-btn { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
 .dl-find { width: 100%; height: 34px; padding: 0 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); font: var(--fs-sm) var(--sans); }
@@ -239,15 +230,8 @@ td .cmd { border: 0; background: none; padding: 0; }
 @media (max-width: 1699px) and (min-width: 641px) { .glance .st-more { display: none; } }
 @media (min-width: 1700px) { .glance { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 
-.back-btn { display: none; }
-/* phone: the list is the page; a tap opens the sheet over it */
+/* phone: both screens fill it; the sheet bar wraps */
 @media (max-width: 640px) {
-  .finder { grid-template-columns: 1fr; }
-  .finder .loadout { left: 0; width: auto; right: 0; }
-  .dlist { border-right: 0; }
-  .sheet { position: absolute; inset: 0; z-index: 20; background: var(--bg); border-left: 0; display: none; }
-  .finder.sheet-open .sheet { display: block; }
-  .back-btn { display: inline-flex; align-self: flex-start; }
   .sheet-in { padding: 12px 16px 28px; }
   .sx-name { font-size: var(--fs-h2); }
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -260,13 +244,8 @@ td .cmd { border: 0; background: none; padding: 0; }
 .rel .sys { color: var(--text); }
 .pk-sites { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .pk-sites .btn { height: 28px; padding: 0 10px; text-transform: none; letter-spacing: 0; }
-.filters-btn.on::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
 /* ---------- nothing open yet ---------- */
-.sheet .short-hero { padding-top: clamp(24px, 12vh, 120px); }
-.short-hero .mark.mk-color, :root[data-carino-theme="color"] .short-hero .mark.mk-gold { display: none; }
-:root[data-carino-theme="color"] .short-hero .mark.mk-color { display: block; }
-.short-hero .gold { color: var(--accent); }
 
 /* ---------- Colourful theme ---------- */
 :root[data-carino-theme="color"] .seg-btn[aria-pressed="true"] { color: #fff; }
@@ -275,58 +254,43 @@ td .cmd { border: 0; background: none; padding: 0; }
   .fam, .pchip, .row, .fam img { transition: none; }
 }
 
-.filters-done { justify-content: center; }
 
 .pk-sites .ex-label { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
-.short-hero h1 .gold { display: block; }
 
-/* ---------- wide screens: the pool panel stays in view, as on the first page ----------
-   Families, what it runs on and discontinued projects sit in their own column, so the
-   main menu reads at a glance; the list is beside them and the sheet takes the rest. */
-@media (min-width: 1200px) {
-  .finder { grid-template-columns: 292px minmax(240px, 264px) minmax(0, 1fr); }
-  .finder .loadout {
-    display: flex; position: static; width: auto; z-index: auto; box-shadow: none;
-    padding: 20px 18px; gap: 18px; border-right: 1px solid var(--border);
-    background: color-mix(in srgb, var(--bg-card) 82%, transparent);
-  }
-  .filters-btn, .filters-done { display: none; }
-}
-/* nothing open yet: one title, one button */
-.sheet .short-hero { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 0; }
-.short-hero .btn-primary { height: 46px; padding: 0 34px; font-size: var(--fs-body); }
-.sheet-in:has(> .short-hero) { min-height: 100%; }
-.sheet-in > .short-hero { flex: 1; }
-/* families as icons above the list, where the panel does not fit */
-.fam-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
-.fam-i { display: grid; place-items: center; height: 34px; padding: 0; cursor: pointer; border-radius: 8px; background: var(--bg-elev); border: 1px solid var(--border); transition: border-color .15s, background .15s; }
-.fam-i img { width: 20px; height: 20px; object-fit: contain; filter: grayscale(1) opacity(.45); transition: filter .15s; }
-.fam-i:hover { border-color: var(--accent-dim); }
-.fam-i[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-faint); }
-.fam-i[aria-pressed="true"] img { filter: none; }
-.fam-i:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (min-width: 1200px) { .fam-strip { display: none; } }
-@media (prefers-reduced-motion: reduce) { .fam-i, .fam-i img { transition: none; } }
 
-/* ---------- home: a one-line bar, then systems as cards ---------- */
-.home-bar { display: flex; align-items: center; gap: 16px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-.home-bar > div { flex: 1; min-width: 0; }
-.home-h { margin: 0; font: 900 var(--fs-h2) var(--display); color: var(--text); }
-.home-lede { margin: 2px 0 0; color: var(--text-sec); font-size: var(--fs-sec); }
-.home-bar .btn-primary { flex: none; }
-.home-sec { margin-top: 4px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-.card {
-  display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 10px 12px; text-align: left; cursor: pointer;
-  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev); color: var(--text); font: inherit;
-  transition: border-color .15s, background .15s;
+
+/* ---------- the two screens ---------- */
+/* Home: the pool panel, alone and centred, ending in the one button. */
+.finder { grid-template-columns: minmax(0, 1fr); place-items: center; overflow-y: auto; }
+.finder .loadout {
+  width: min(380px, 100% - 32px); max-height: none; overflow: visible; margin: 24px auto;
+  border: 1px solid var(--border); border-radius: 14px; padding: 22px 20px; gap: 18px;
 }
-.card:hover, .card:focus-visible { border-color: var(--accent); background: var(--accent-faint); outline: none; }
-.card-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.card-top img { width: 22px; height: 22px; object-fit: contain; background: #f4f4f5; border-radius: 5px; padding: 2px; box-sizing: border-box; flex: none; }
-.card-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 var(--fs-body) var(--sans); }
-.card-top small { font: 400 var(--fs-label) var(--mono); color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
-.card-line { font-size: var(--fs-sm); line-height: 1.4; color: var(--text-sec); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.card-facts { font: 400 var(--fs-label) var(--mono); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 640px) { .home-bar { flex-wrap: wrap; } .cards { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+.lo-go { display: flex; flex-direction: column; gap: 8px; }
+.lo-go .btn { justify-content: center; }
+.lo-go .btn-primary { height: 48px; font-size: var(--fs-body); }
+.finder .sheet { display: none; }
+/* A system open: the sheet takes the stage, under its bar. */
+.finder.sheet-open { place-items: stretch; overflow: hidden; }
+.finder.sheet-open .loadout { display: none; }
+.finder.sheet-open .sheet { display: flex; flex-direction: column; min-height: 0; width: 100%; height: 100%; overflow: hidden; border-left: 0; }
+.sheet-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 22px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg-card) 82%, transparent); }
+.sheet-bar .btn { height: 34px; }
+.sheet-bar .tray { flex-direction: row; flex-wrap: wrap; align-items: center; margin-left: auto; padding: 4px 6px; }
+.sheet-bar .tray .btn { height: 28px; }
+.finder.sheet-open .sheet-in { flex: 1; min-height: 0; overflow-y: auto; }
+@media (max-width: 640px) {
+  .sheet-bar { padding: 8px 12px; }
+  .sheet-bar .tray { margin-left: 0; width: 100%; }
+}
+
+/* ---------- search by name, over the page ---------- */
+.pop { position: fixed; inset: 0; z-index: 60; display: flex; justify-content: center; align-items: flex-start; padding: 10vh 16px 16px; background: rgba(0, 0, 0, .6); }
+.pop[hidden] { display: none; }
+.pop-box {
+  width: min(560px, 100%); max-height: 76vh; display: flex; flex-direction: column; gap: 10px; padding: 14px;
+  background: var(--bg-card); border: 1px solid var(--accent-dim); border-radius: 14px; box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+}
+.pop .dl-find { height: 42px; font-size: var(--fs-body); }
+.pop .dl-rows { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -14px; padding: 0 14px 4px; }
+@media (max-width: 640px) { .pop { padding: 0; } .pop-box { width: 100%; max-height: none; height: 100%; border-radius: 0; } }

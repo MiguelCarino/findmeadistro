@@ -71,9 +71,10 @@
     <button type="button" class="cs-btn" id="startOver" data-i18n>Start over</button>
   </div>
 
-  <!-- One screen, never a page scroll: the list on the left, a sheet or a
-       comparison on the right. The filters open from a button beside the list.
-       Phones show the list, and a sheet opens over it. -->
+  <!-- Two screens. First the pool: families, what it runs on, discontinued
+       projects, and one button that opens a system at random. Then that
+       system's sheet (or a comparison), with a bar to go back, pick another
+       or search by name. The search opens over the page. -->
   <main class="play-stage finder" id="stage">
 
     <aside class="loadout" id="loadout" aria-labelledby="poolTitle">
@@ -99,35 +100,40 @@
         </div>
       </section>
 
-      <button type="button" class="btn filters-done" id="filtersDone" data-i18n>Done</button>
+      <div class="lo-go">
+        <button type="button" class="btn btn-primary" id="randomBtn" title="Space" data-i18n>Find me a distro</button>
+        <button type="button" class="btn" id="searchHome" title="/" data-i18n>Search by name</button>
+      </div>
     </aside>
 
-    <section class="dlist" aria-labelledby="listTitle">
-      <h2 id="listTitle" hidden data-i18n>Systems</h2>
-      <div class="dl-top">
-        <button type="button" class="btn filters-btn" id="filtersBtn" aria-expanded="false" aria-controls="loadout" data-i18n>Filters</button>
-        <button type="button" class="btn btn-primary" id="randomBtn" title="Space" data-i18n>Surprise me</button>
-      </div>
-      <div class="fam-strip" id="famStrip" role="group" aria-label="Families"></div>
-      <div class="dl-tabs" role="group" aria-labelledby="listTitle">
-        <button type="button" class="seg-btn" data-tab="all" aria-pressed="true"><span data-i18n>All</span> <span id="nAll"></span></button>
-        <button type="button" class="seg-btn" data-tab="fav" aria-pressed="false">★ <span id="nFav">0</span></button>
-        <button type="button" class="seg-btn" data-tab="recent" aria-pressed="false" data-i18n>Recent</button>
-      </div>
-      <div class="tray" id="tray" hidden></div>
-      <!-- The filters come first (the button above); this only narrows the list by name. -->
-      <input type="search" class="dl-find" id="find" autocomplete="off" spellcheck="false" aria-label="Find by name">
-      <ul class="dl-rows" id="rows"></ul>
-    </section>
-
     <section class="sheet" id="sheet" aria-live="polite" aria-labelledby="sxName">
+      <div class="sheet-bar">
+        <button type="button" class="btn" id="homeBtn" data-i18n>‹ Filters</button>
+        <button type="button" class="btn btn-primary" id="againBtn" title="Space" data-i18n>Another one</button>
+        <button type="button" class="btn" id="searchBtn" title="/" data-i18n>Search</button>
+        <div class="tray" id="tray" hidden></div>
+      </div>
       <div class="sheet-in" id="sheetIn"></div>
     </section>
+
+    <!-- Search by name, over the page. -->
+    <div class="pop" id="pop" hidden>
+      <div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+        <h2 id="popTitle" hidden data-i18n>Search by name</h2>
+        <input type="search" class="dl-find" id="find" autocomplete="off" spellcheck="false" aria-label="Find by name">
+        <div class="dl-tabs" role="group" aria-labelledby="popTitle">
+          <button type="button" class="seg-btn" data-tab="all" aria-pressed="true"><span data-i18n>All</span> <span id="nAll"></span></button>
+          <button type="button" class="seg-btn" data-tab="fav" aria-pressed="false">★ <span id="nFav">0</span></button>
+          <button type="button" class="seg-btn" data-tab="recent" aria-pressed="false" data-i18n>Recent</button>
+        </div>
+        <ul class="dl-rows" id="rows"></ul>
+      </div>
+    </div>
 
     <div data-carino-about hidden>
       <p data-i18n>Your filters and the sheet you have open stay in this link, and your favourites stay in this browser. Nothing is sent anywhere.</p>
       <p data-i18n>A sheet marked Draft was not checked against the project's own site: its facts come from Wikipedia, the news or memory. Versions go out of date quickly: each sheet says when and where they were read.</p>
-      <p data-i18n>Keys: Space opens a system at random, F marks the open one as a favourite, C adds it to the comparison.</p>
+      <p data-i18n>Keys: Space opens a system at random, / searches by name, F marks the open one as a favourite, C adds it to the comparison.</p>
       <p><a href="https://github.com/MiguelCarino/findmeadistro/issues" target="_blank" rel="noopener" data-i18n>Suggest a system or correct a sheet</a></p>
       <p data-i18n>Architectures are listed from each project's download page as best we know; tell us if one is wrong.</p>
     </div>

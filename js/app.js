@@ -124,7 +124,12 @@
             : state.tab === 'recent' ? recent.map((id) => BY_ID.get(id))
             : CATALOG.filter(inFilters);
         const q = state.find.trim().toLowerCase();
-        return q ? base.filter((i) => i.name.toLowerCase().includes(q)) : base;
+        if (!q) return base;
+        // a name typed in All looks through every system, whatever the filters
+        const hits = (state.tab === 'all' ? CATALOG : base).filter((i) => i.name.toLowerCase().includes(q));
+        if (state.tab === 'recent') return hits;
+        // names that start with what was typed come first
+        return hits.filter((i) => i.name.toLowerCase().startsWith(q)).concat(hits.filter((i) => !i.name.toLowerCase().startsWith(q)));
     }
 
     function readHash() {
@@ -252,18 +257,6 @@
             b.addEventListener('click', () => { if (state.fams.has(k)) state.fams.delete(k); else state.fams.add(k); paint(); });
             fg.appendChild(b);
         });
-        // The same families as a row of icons above the list, for screens too narrow for the panel.
-        const fs = $('famStrip');
-        fs.textContent = '';
-        FAM_KEYS.forEach((k) => {
-            const b = btn('fam-i');
-            b.setAttribute('aria-pressed', String(state.fams.has(k)));
-            b.title = tr(FAMILIES[k].name); b.setAttribute('aria-label', tr(FAMILIES[k].name));
-            const im = el('img'); im.src = FAMILIES[k].icon; im.alt = ''; im.width = 22; im.height = 22;
-            b.appendChild(im);
-            b.addEventListener('click', () => { if (state.fams.has(k)) state.fams.delete(k); else state.fams.add(k); paint(); });
-            fs.appendChild(b);
-        });
         const cr = $('cpuRow');
         cr.textContent = '';
         CPU_KEYS.forEach((k) => {
@@ -283,8 +276,7 @@
         $('poolOf').textContent = fill(tr('of {n} systems'), { n: CATALOG.length });
         $('nAll').textContent = n;
         $('randomBtn').disabled = n === 0;
-        const narrowed = state.fams.size !== FAM_KEYS.length || state.cpus.size !== CPU_KEYS.length || state.eol !== 'off';
-        $('filtersBtn').classList.toggle('on', narrowed);
+        $('againBtn').disabled = n === 0;
     }
 
     // ---------- list ----------
@@ -306,13 +298,12 @@
             state.cmp.length < 2 ? tr('Pick one more') : comparing ? tr('Back to the sheet') : fill(tr('Compare {n}'), { n: state.cmp.length }));
         go.id = 'cmpGo';
         go.disabled = state.cmp.length < 2;
-        go.addEventListener('click', () => { state.view = comparing ? 'sheet' : 'compare'; $('stage').classList.add('sheet-open'); paint(); });
+        go.addEventListener('click', () => { state.view = comparing ? 'sheet' : 'compare'; if (!comparing) closePop(); paint(); });
         tray.appendChild(go);
     }
 
     function renderList() {
         $('nFav').textContent = favs.size;
-        renderTray();
         document.querySelectorAll('.dl-tabs .seg-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === state.tab)));
         const ul = $('rows');
         const keep = ul.scrollTop;
@@ -369,48 +360,6 @@
         b.addEventListener('click', () => open(hit));
         return b;
     }
-    function backBtn() {
-        const b = btn('btn back-btn', '‹ ' + tr('List'));
-        b.addEventListener('click', () => $('stage').classList.remove('sheet-open'));
-        return b;
-    }
-
-    // Nothing open yet: one short line, then systems worth opening, as cards.
-    function renderWelcome() {
-        const root = $('sheetIn');
-        root.textContent = '';
-        const pool = CATALOG.filter(inFilters);
-        const bar = el('div', 'home-bar');
-        const hb = el('div');
-        const h = el('h1', 'home-h', tr('Find a system to try')); h.id = 'sxName';
-        hb.appendChild(h);
-        hb.appendChild(el('p', 'home-lede', fill(tr('{n} systems match your filters. Open one to see what is inside it, or let chance pick.'), { n: pool.length })));
-        bar.appendChild(hb);
-        root.appendChild(bar);
-        const section = (title, items) => {
-            if (!items.length) return;
-            root.appendChild(el('h2', 'sx-h home-sec', title));
-            const grid = el('div', 'cards');
-            items.forEach((i) => {
-                const c = btn('card');
-                const top = el('span', 'card-top');
-                const im = el('img'); im.src = i.icon; im.alt = ''; im.width = 22; im.height = 22; top.appendChild(im);
-                top.appendChild(el('b', 'card-name', i.name));
-                top.appendChild(el('small', '', tr(FAMILIES[i.family].name)));
-                c.appendChild(top);
-                if (i.sheet.line) c.appendChild(el('span', 'card-line', i.sheet.line));
-                const g = i.sheet.glance || {};
-                const facts = [g.release, g.packages, g.desktop].map((v) => (Array.isArray(v) ? v[0] : v)).filter(Boolean);
-                if (facts.length) c.appendChild(el('span', 'card-facts', facts.join(' · ')));
-                c.addEventListener('click', () => open(i));
-                grid.appendChild(c);
-            });
-            root.appendChild(grid);
-        };
-        section(tr('Favourites'), CATALOG.filter((i) => favs.has(i.id)));
-        const known = pool.filter((i) => i.known);
-        section(known.length ? tr('Well known') : tr('Systems'), known.length ? known : pool.slice(0, 24));
-    }
 
     function renderSheet(c) {
         const d = c.sheet;
@@ -418,7 +367,6 @@
         const todo = [];
         const root = $('sheetIn');
         root.textContent = '';
-        root.appendChild(backBtn());
 
         // head: icon, name, status, the one line, where it comes from, its links
         const head = el('header', 'sx-head');
@@ -601,14 +549,13 @@
         if (d.checked) src.appendChild(el('span', 'src-date', '· ' + fill(tr('checked {date}'), { date: d.checked })));
         src.appendChild(el('span', 'src-date num', '· ' + fill(tr('{n} / {of} facts'), { n: filled, of: total })));
         src.appendChild(outLink(tr('Correct it'), ISSUES));
-        $('sheet').scrollTop = 0;
+        $('sheetIn').scrollTop = 0;
     }
 
     // ---------- compare ----------
     function renderCompare() {
         const items = state.cmp, root = $('sheetIn');
         root.textContent = '';
-        root.appendChild(backBtn());
         const bar = el('div', 'cmp-bar');
         const h = el('h2', 'sx-name', tr('Compare')); h.id = 'sxName'; bar.appendChild(h);
         const lab = el('label', 'cmp-diff'), cb = el('input');
@@ -697,18 +644,19 @@
             row(g, tr('Versions as of'), (c) => (c.sheet.versions || {}).asof);
         });
         root.appendChild(table);
-        $('sheet').scrollTop = 0;
+        $('sheetIn').scrollTop = 0;
     }
 
     // ---------- moving around ----------
     function paintPane() {
         if (state.view === 'compare' && state.cmp.length >= 2) renderCompare();
         else if (state.cur) renderSheet(state.cur);
-        else renderWelcome();
     }
     function paint() {
         if (state.view === 'compare' && state.cmp.length < 2) state.view = 'sheet';
+        $('stage').classList.toggle('sheet-open', !!state.cur || state.view === 'compare');
         renderFilters();
+        renderTray();
         renderList();
         paintPane();
         writeHash();
@@ -718,34 +666,43 @@
         state.view = 'sheet';
         recent = [i.id, ...recent.filter((id) => id !== i.id)].slice(0, RECENT_MAX);
         save(STORE.recent, recent);
-        $('stage').classList.add('sheet-open');
+        closePop();
         paint();
-        const cur = $('rows').querySelector('[aria-current="true"]');
-        if (cur) cur.scrollIntoView({ block: 'nearest' });
     }
     function random() {
         const all = CATALOG.filter(inFilters).filter((i) => i !== state.cur);
         if (all.length) open(all[Math.floor(Math.random() * all.length)]);
     }
-    function filters(on) {
-        $('stage').classList.toggle('filters-open', on);
-        $('filtersBtn').setAttribute('aria-expanded', String(on));
-        if (on) $('filtersDone').focus();
+    // ---------- search by name, over the page ----------
+    let popFrom = null;
+    function openPop() {
+        popFrom = document.activeElement;
+        $('pop').hidden = false;
+        renderList();
+        $('find').focus();
+        $('find').select();
     }
-    const filtersOpen = () => $('stage').classList.contains('filters-open');
+    function closePop() {
+        if ($('pop').hidden) return;
+        $('pop').hidden = true;
+        if (popFrom && popFrom.isConnected) popFrom.focus();
+    }
+    // Back to the pool, keeping the filters and the comparison.
+    function home() {
+        state.cur = null;
+        state.view = 'sheet';
+        paint();
+        $('randomBtn').focus();
+    }
     function startOver() {
         Object.assign(state, defaults(), { tab: 'all', find: '', cur: null, cmp: [], view: 'sheet', diffOnly: false });
         $('find').value = '';
-        $('stage').classList.remove('sheet-open');
-        filters(false);
+        closePop();
         paint();
     }
     function fromHash() {
         readHash();
-        $('stage').classList.toggle('sheet-open', !!state.cur || state.view === 'compare');
         paint();
-        const cur = $('rows').querySelector('[aria-current="true"]');
-        if (cur) cur.scrollIntoView({ block: 'center' });
     }
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -757,19 +714,28 @@
         $('find').setAttribute('aria-label', tr('Find by name'));
         $('find').addEventListener('input', (e) => { state.find = e.target.value; renderList(); });
         $('randomBtn').addEventListener('click', random);
-        $('filtersBtn').addEventListener('click', () => filters(!filtersOpen()));
-        $('filtersDone').addEventListener('click', () => filters(false));
-        $('sheet').addEventListener('click', () => { if (filtersOpen()) filters(false); });
+        $('againBtn').addEventListener('click', random);
+        $('homeBtn').addEventListener('click', home);
+        $('searchBtn').addEventListener('click', openPop);
+        $('searchHome').addEventListener('click', openPop);
+        $('pop').addEventListener('click', (e) => { if (e.target === $('pop')) closePop(); });
+        $('find').addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter') return;
+            const first = shown()[0];
+            if (first) open(first);
+        });
         $('copyLink').addEventListener('click', () => copy(location.href, null, tr('Link copied')));
         $('startOver').addEventListener('click', startOver);
-        // Space: a random system. F: favourite. C: compare. Esc: close the filters.
+        // Space: a random system. /: search. F: favourite. C: compare. Esc: close the search.
         // A control that has focus keeps its own keys.
         document.addEventListener('keydown', (e) => {
             if (e.ctrlKey || e.metaKey || e.altKey) return;
-            if (e.key === 'Escape') { if (filtersOpen()) filters(false); return; }
+            if (e.key === 'Escape') { closePop(); return; }
             const t = e.target;
             if (t && t.closest && t.closest('button, a, input, select, textarea, [contenteditable="true"]')) return;
-            if (e.key === ' ') { e.preventDefault(); if (!e.repeat) random(); }
+            if (!$('pop').hidden) return;
+            if (e.key === '/') { e.preventDefault(); openPop(); }
+            else if (e.key === ' ') { e.preventDefault(); if (!e.repeat) random(); }
             else if ((e.key === 'f' || e.key === 'F') && state.cur && state.view === 'sheet') toggleFav(state.cur);
             else if ((e.key === 'c' || e.key === 'C') && state.cur && state.view === 'sheet') toggleCmp(state.cur);
         });

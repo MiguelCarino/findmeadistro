@@ -109,6 +109,7 @@
             item.imm = /^(yes|atomic|mostly)/.test(imm) ? 'yes' : /^no/.test(imm) ? 'no' : '';
             item.lvl = Array.isArray(g.level) ? String(g.level[0]) : '';
             item.ai = !!item.sheet.ai;
+            item.aiMade = !!item.sheet.aiMade;
             CATALOG.push(item);
             BY_ID.set(id, item);
             if (!BY_NAME.has(item.name)) BY_NAME.set(item.name, item);
@@ -119,7 +120,7 @@
     const famName = (i) => tr(FAMILIES[i.family].name);
 
     // ---------- state ----------
-    const defaults = () => ({ fams: new Set(FAM_KEYS), cpus: new Set(CPU_KEYS), eol: 'off', rel: 'any', imm: 'any', lvl: 'any', ai: false });
+    const defaults = () => ({ fams: new Set(FAM_KEYS), cpus: new Set(CPU_KEYS), eol: 'off', rel: 'any', imm: 'any', lvl: 'any', ai: false, aiMade: false });
     const state = Object.assign(defaults(), { tab: 'all', find: '', cur: null, cmp: [], view: 'sheet', diffOnly: false });
 
     function load(key) {
@@ -135,7 +136,7 @@
     // Every filter but `skip` (so a family tile can count what it would add).
     const passes = (i, skip) => (skip === 'fam' || state.fams.has(i.family)) && matchEol(i)
         && (skip === 'cpu' || i.cpu.some((c) => state.cpus.has(c)))
-        && MORE.every(([k]) => state[k] === 'any' || i[k] === state[k]) && (!state.ai || i.ai);
+        && MORE.every(([k]) => state[k] === 'any' || i[k] === state[k]) && (!state.ai || i.ai) && (!state.aiMade || i.aiMade);
     const inFilters = (i) => passes(i);
     function shown() {
         const base = state.tab === 'fav' ? CATALOG.filter((i) => favs.has(i.id))      // favourites ignore the filters
@@ -160,6 +161,7 @@
         if (EOL.includes(p.get('eol'))) d.eol = p.get('eol');
         MORE.forEach(([k, , opts]) => { if (opts.some((o) => o[0] === p.get(k))) d[k] = p.get(k); });
         d.ai = p.get('ai') === '1';
+        d.aiMade = p.get('aimade') === '1';
         Object.assign(state, d);
         state.cur = BY_ID.get(p.get('d') || p.get('pick') || '') || null;                   // pick: old links
         state.cmp = (p.get('c') || '').split(',').map((id) => BY_ID.get(id)).filter(Boolean).slice(0, CMP_MAX);
@@ -171,6 +173,7 @@
         if (state.eol !== 'off') p.set('eol', state.eol);
         MORE.forEach(([k]) => { if (state[k] !== 'any') p.set(k, state[k]); });
         if (state.ai) p.set('ai', '1');
+        if (state.aiMade) p.set('aimade', '1');
         if (state.cpus.size !== CPU_KEYS.length) p.set('cpu', CPU_KEYS.filter((k) => state.cpus.has(k)).join(','));
         if (state.cmp.length) p.set('c', state.cmp.map((i) => i.id).join(','));
         if (state.view === 'sheet' && state.cur) p.set('d', state.cur.id);
@@ -309,12 +312,19 @@
             sec.appendChild(seg);
             mr.appendChild(sec);
         });
-        const aiN = CATALOG.filter((i) => i.ai && passes(Object.assign({}, i, { ai: true }))).length;
-        const ai = btn('pchip ai-chip', tr('AI built in') + ' · ' + aiN);
-        ai.setAttribute('aria-pressed', String(state.ai));
-        ai.title = tr('Systems that ship an AI assistant or local models');
-        ai.addEventListener('click', () => { state.ai = !state.ai; paint(); });
-        mr.appendChild(ai);
+        // Two AI chips: systems that ship AI, and systems that were made with it.
+        const chips = el('div', 'ai-chips');
+        [['ai', 'AI built in', 'Systems that ship an AI assistant or local models'],
+         ['aiMade', 'Made with AI', 'Systems whose code is largely written with AI coding tools, by their own account']].forEach(([k, label, title]) => {
+            const n = CATALOG.filter((i) => i[k] && passes(Object.assign({}, i, { ai: true, aiMade: true }))).length;
+            const b = btn('pchip', tr(label) + ' · ' + n);
+            b.setAttribute('aria-pressed', String(state[k]));
+            b.title = tr(title);
+            b.classList.toggle('empty', n === 0 && !state[k]);
+            b.addEventListener('click', () => { state[k] = !state[k]; paint(); });
+            chips.appendChild(b);
+        });
+        mr.appendChild(chips);
         $('famAll').textContent = tr(state.fams.size === FAM_KEYS.length ? 'None' : 'All');
         $('cpuAll').textContent = tr(state.cpus.size === CPU_KEYS.length ? 'None' : 'All');
         const n = CATALOG.filter(inFilters).length;

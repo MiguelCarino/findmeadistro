@@ -77,8 +77,8 @@
        or search by name. The search opens over the page. -->
   <main class="play-stage finder" id="stage">
 
-    <!-- The start: a headline, where to look, and the button that opens a
-         system at random. -->
+    <!-- The start: a headline and, in the middle, the button that opens a
+         system at random. Where to look comes below it. -->
     <!-- Distro logos drifting up behind the start (js/app.js); decorative. -->
     <div class="sky" id="sky" aria-hidden="true"></div>
     <button type="button" class="motion-btn" id="motionBtn" aria-pressed="false">Pause motion</button>
@@ -87,6 +87,11 @@
       <div class="st-copy">
         <h1 class="st-h" id="startTitle"><span data-i18n>Find a distro</span> <span class="gold" data-i18n>you have not tried yet.</span></h1>
         <p class="st-lede"><span class="lo-n num" id="poolN">0</span> <span id="poolOf"></span></p>
+
+        <div class="lo-go">
+          <button type="button" class="btn btn-primary go-btn" id="randomBtn"><span data-i18n>Find me a distro</span> <kbd class="kbd">Space</kbd></button>
+          <button type="button" class="btn" id="searchHome"><span data-i18n>Search by name</span> <kbd class="kbd">/</kbd></button>
+        </div>
 
         <div class="loadout" id="loadout">
           <section class="lo-sec" aria-labelledby="qFamily">
@@ -106,17 +111,13 @@
                 <button type="button" class="seg-btn" data-eol="only" aria-pressed="false" data-i18n>Only</button>
               </div>
             </section>
+            <section class="lo-sec" aria-labelledby="qMore">
+              <div class="lo-title"><h3 id="qMore" data-i18n>More</h3></div>
+              <div class="more-row" id="moreRow"></div>
+            </section>
           </div>
-          <section class="lo-sec" aria-labelledby="qMore">
-            <div class="lo-title"><h3 id="qMore" data-i18n>More</h3></div>
-            <div class="more-row" id="moreRow"></div>
-          </section>
         </div>
 
-        <div class="lo-go">
-          <button type="button" class="btn btn-primary go-btn" id="randomBtn"><span data-i18n>Find me a distro</span> <kbd class="kbd">Space</kbd></button>
-          <button type="button" class="btn" id="searchHome"><span data-i18n>Search by name</span> <kbd class="kbd">/</kbd></button>
-        </div>
       </div>
 
     </section>

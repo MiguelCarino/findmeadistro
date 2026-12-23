@@ -252,6 +252,18 @@
             b.addEventListener('click', () => { if (state.fams.has(k)) state.fams.delete(k); else state.fams.add(k); paint(); });
             fg.appendChild(b);
         });
+        // The same families as a row of icons above the list, for screens too narrow for the panel.
+        const fs = $('famStrip');
+        fs.textContent = '';
+        FAM_KEYS.forEach((k) => {
+            const b = btn('fam-i');
+            b.setAttribute('aria-pressed', String(state.fams.has(k)));
+            b.title = tr(FAMILIES[k].name); b.setAttribute('aria-label', tr(FAMILIES[k].name));
+            const im = el('img'); im.src = FAMILIES[k].icon; im.alt = ''; im.width = 22; im.height = 22;
+            b.appendChild(im);
+            b.addEventListener('click', () => { if (state.fams.has(k)) state.fams.delete(k); else state.fams.add(k); paint(); });
+            fs.appendChild(b);
+        });
         const cr = $('cpuRow');
         cr.textContent = '';
         CPU_KEYS.forEach((k) => {
@@ -363,33 +375,41 @@
         return b;
     }
 
+    // Nothing open yet: one short line, then systems worth opening, as cards.
     function renderWelcome() {
         const root = $('sheetIn');
         root.textContent = '';
-        const hero = el('div', 'short-hero');
-        const mk = el('img', 'mark mk-gold'); mk.src = 'logo.svg'; mk.alt = ''; hero.appendChild(mk);
-        const mc = el('img', 'mark mk-color'); mc.src = 'logo-color.svg'; mc.alt = ''; hero.appendChild(mc);
-        const h = el('h1');
-        h.appendChild(document.createTextNode(tr('Find a system to try,') + ' '));
-        h.appendChild(el('span', 'gold', tr('and see what is inside it.')));
-        h.id = 'sxName';
-        hero.appendChild(h);
-        hero.appendChild(el('p', 'sh-lede', fill(tr('{n} Linux, BSD and other open operating systems. Open one from the list, compare up to three, or let chance pick.'), { n: CATALOG.length })));
-        const go = btn('btn btn-primary', tr('Surprise me'));
-        go.addEventListener('click', random);
-        hero.appendChild(go);
-        const ex = el('div', 'examples');
-        ex.appendChild(el('span', 'ex-label', tr('Try')));
-        Object.keys(ALL_SHEETS).forEach((id) => {
-            const i = BY_ID.get(id);
-            if (!i) return;
-            const c = btn('fchip', i.name);
-            c.addEventListener('click', () => open(i));
-            ex.appendChild(c);
-        });
-        hero.appendChild(ex);
-        hero.appendChild(el('p', 'privacy-line', tr('Runs in your browser. Your favourites stay in this browser; nothing is sent anywhere.')));
-        root.appendChild(hero);
+        const pool = CATALOG.filter(inFilters);
+        const bar = el('div', 'home-bar');
+        const hb = el('div');
+        const h = el('h1', 'home-h', tr('Find a system to try')); h.id = 'sxName';
+        hb.appendChild(h);
+        hb.appendChild(el('p', 'home-lede', fill(tr('{n} systems match your filters. Open one to see what is inside it, or let chance pick.'), { n: pool.length })));
+        bar.appendChild(hb);
+        root.appendChild(bar);
+        const section = (title, items) => {
+            if (!items.length) return;
+            root.appendChild(el('h2', 'sx-h home-sec', title));
+            const grid = el('div', 'cards');
+            items.forEach((i) => {
+                const c = btn('card');
+                const top = el('span', 'card-top');
+                const im = el('img'); im.src = i.icon; im.alt = ''; im.width = 22; im.height = 22; top.appendChild(im);
+                top.appendChild(el('b', 'card-name', i.name));
+                top.appendChild(el('small', '', tr(FAMILIES[i.family].name)));
+                c.appendChild(top);
+                if (i.sheet.line) c.appendChild(el('span', 'card-line', i.sheet.line));
+                const g = i.sheet.glance || {};
+                const facts = [g.release, g.packages, g.desktop].map((v) => (Array.isArray(v) ? v[0] : v)).filter(Boolean);
+                if (facts.length) c.appendChild(el('span', 'card-facts', facts.join(' · ')));
+                c.addEventListener('click', () => open(i));
+                grid.appendChild(c);
+            });
+            root.appendChild(grid);
+        };
+        section(tr('Favourites'), CATALOG.filter((i) => favs.has(i.id)));
+        const known = pool.filter((i) => i.known);
+        section(known.length ? tr('Well known') : tr('Systems'), known.length ? known : pool.slice(0, 24));
     }
 
     function renderSheet(c) {

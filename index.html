@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- connect-src 'none' backs the privacy line: the page itself cannot send
+  <!-- connect-src 'none': the page itself cannot send
        anything. The only way out is a link in a sheet, which you click. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none';
         script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
@@ -100,7 +100,6 @@
       </section>
 
       <button type="button" class="btn filters-done" id="filtersDone" data-i18n>Done</button>
-      <p class="privacy-line" data-i18n>Runs in your browser. Your favourites stay in this browser; nothing is sent anywhere.</p>
     </aside>
 
     <section class="dlist" aria-labelledby="listTitle">
@@ -109,6 +108,7 @@
         <button type="button" class="btn filters-btn" id="filtersBtn" aria-expanded="false" aria-controls="loadout" data-i18n>Filters</button>
         <button type="button" class="btn btn-primary" id="randomBtn" title="Space" data-i18n>Surprise me</button>
       </div>
+      <div class="fam-strip" id="famStrip" role="group" aria-label="Families"></div>
       <div class="dl-tabs" role="group" aria-labelledby="listTitle">
         <button type="button" class="seg-btn" data-tab="all" aria-pressed="true"><span data-i18n>All</span> <span id="nAll"></span></button>
         <button type="button" class="seg-btn" data-tab="fav" aria-pressed="false">★ <span id="nFav">0</span></button>

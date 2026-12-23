@@ -5543,7 +5543,8 @@
   ],
   "checked": "2026-12",
   "draft": false,
-  "repo": "deepin_25"
+  "repo": "deepin_25",
+  "ai": "UOS AI, an assistant built into the desktop"
  },
  "crunchbangplusplus.org": {
   "since": "2015",
@@ -10495,7 +10496,8 @@
   "checked": "2026-12",
   "draft": false,
   "repo": "debian_13",
-  "repoNote": "Debian 13’s packages"
+  "repoNote": "Debian 13’s packages",
+  "ai": "tools to run language models and AI agents offline"
  },
  "makululinux.com": {
   "since": "2013",
@@ -10618,7 +10620,8 @@
   ],
   "checked": "2026-12",
   "draft": true,
-  "repo": null
+  "repo": null,
+  "ai": "Electra, an AI assistant built into the desktop"
  },
  "emmabuntus.org": {
   "since": "2011",
@@ -17790,7 +17793,8 @@
   "checked": "2026-12",
   "draft": false,
   "repo": "arch",
-  "repoNote": "Arch’s packages"
+  "repoNote": "Arch’s packages",
+  "ai": "Nyarch Assistant, an AI companion that can run locally"
  },
  "linux.kde.org": {
   "statusNote": "alpha",
@@ -18213,7 +18217,8 @@
   "repo": "arch",
   "repoNote": "Arch’s packages",
   "checked": "2026-12",
-  "draft": false
+  "draft": false,
+  "aiMade": "Its maker says AI coding agents wrote all the code in Omarchy 4 (Quattro)."
  },
  "biglinux.com.br": {
   "line": "A Brazilian desktop built on Manjaro, with KDE Plasma and many tools of its own for everyday users.",
@@ -53559,5 +53564,807 @@
   "goodTitle": "Still worth it for",
   "badTitle": "Do not use it for",
   "repo": null
+ },
+ "levitateos.org": {
+  "statusNote": "preview",
+  "since": "2026",
+  "line": "A KDE Plasma workstation where your own coding agent packages the software, with two system roots to fall back on.",
+  "about": "LevitateOS is built from signed Fedora 45 packages, but its kernel, installer, A/B roots and package manager are its own, and dnf never runs. Software comes through Recipe: short Rhai files that your coding agent (or you) writes, which Recipe builds in an isolated Ginux domain and installs. Because the makers expect an agent to administer the computer as root, the system keeps two roots: changes go into the one you are not using, and if it breaks you boot back into the other. Version 1.2 is a preview, tested only in virtual machines.",
+  "tree": [
+   "Fedora Linux",
+   "LevitateOS"
+  ],
+  "glance": {
+   "base": [
+    "Independent",
+    "built from Fedora 45 packages"
+   ],
+   "release": [
+    "Numbered releases",
+    "signed, 1.0 in Nov 2026"
+   ],
+   "packages": [
+    "Recipe",
+    "its own; no dnf"
+   ],
+   "desktop": [
+    "KDE Plasma"
+   ],
+   "init": [
+    "systemd"
+   ],
+   "immutable": [
+    "Yes",
+    "two A/B roots; a mutable install is opt-in"
+   ],
+   "level": [
+    3,
+    "Advanced"
+   ],
+   "cost": [
+    "Free"
+   ]
+  },
+  "good": [
+   "Letting a coding agent install and update your software",
+   "Trying an A/B-root system in a virtual machine",
+   "Software the same day it is released, through a recipe you can read"
+  ],
+  "bad": [
+   "A computer you rely on: it is a preview, tested only in virtual machines",
+   "Secure Boot: it must be turned off",
+   "NVIDIA cards: only the open nouveau driver",
+   "Installing offline without downloading the release parts first"
+  ],
+  "defaults": {
+   "desktop": "KDE Plasma",
+   "display": "Wayland",
+   "init": "systemd",
+   "libc": "glibc",
+   "userland": [
+    "GNU tools",
+    "with uutils coreutils beside them"
+   ],
+   "root": "sudo (sudo-rs)",
+   "browser": "Firefox",
+   "secureboot": "No"
+  },
+  "pkg": {
+   "how": "Recipe is the only package manager. A recipe is a short Rhai file that says where a program comes from, what it installs and what the build may use; your agent can write or update it, you read it, and Recipe builds it in isolation. User installs go to your home folder; system installs are written into the root you are not booted into.",
+   "format": "Rhai recipes · system changes into the other A/B root",
+   "cmds": [
+    [
+     "Install",
+     "recipe install <name>",
+     "install"
+    ],
+    [
+     "Remove",
+     "recipe remove <name>",
+     "remove"
+    ],
+    [
+     "Update",
+     "recipe update <name>",
+     "update"
+    ],
+    [
+     "Install into the system",
+     "sudo recipe --system install <name>"
+    ],
+    [
+     "What is installed",
+     "recipe installed"
+    ],
+    [
+     "Update the system",
+     "recab update",
+     "update"
+    ],
+    [
+     "Start the other root",
+     "recab boot-other",
+     "undo"
+    ]
+   ]
+  },
+  "get": {
+   "installer": "By hand, with a guide beside a terminal on the live screen",
+   "live": "Yes",
+   "size": "1.8 GiB",
+   "ram": "8 GB",
+   "disk": "32 GB"
+  },
+  "project": {
+   "by": "The LevitateOS project",
+   "first": "2026",
+   "latest": [
+    "1.2",
+    "preview, 19 Dec 2026"
+   ],
+   "licence": [
+    "MIT or Apache-2.0",
+    "its own code; packages keep their own"
+   ]
+  },
+  "links": [
+   [
+    "Site",
+    "https://levitateos.org/"
+   ],
+   [
+    "Download",
+    "https://levitateos.org/download/"
+   ],
+   [
+    "Recipe",
+    "https://levitateos.org/recipe/"
+   ],
+   [
+    "Source",
+    "https://github.com/LevitateOS/LevitateOS"
+   ]
+  ],
+  "related": [
+   [
+    "Built from",
+    [
+     "Fedora Linux"
+    ]
+   ],
+   [
+    "Same idea",
+    [
+     "Bazzite",
+     "Zainium OS"
+    ]
+   ]
+  ],
+  "checked": "2026-12",
+  "draft": false,
+  "aiMade": "Its first site called it vibe-coded; Claude Opus 4.5 built its ISO builder."
+ },
+ "vaevictisos.org": {
+  "statusNote": "hobby project",
+  "since": "2026",
+  "line": "A hardened Debian 13 GNOME desktop for people leaving Windows, with disk encryption and a VPN kill switch set up.",
+  "about": "VaeVictis OS is Debian 13 with GNOME and a layer of its own tools: a small shell installer that encrypts the disk, a WireGuard VPN manager with a kill switch, a panic button, the v-snap snapshot tool, and two simple apps, Aurora and LinPaint+, that run in a sandbox without network. Kernel settings are hardened, a firewall drops incoming traffic and nothing listens by default. Updates come straight from Debian through apt. It is a one-person hobby project, and its makers say plainly that its own tools have had no independent audit.",
+  "tree": [
+   "Debian",
+   "VaeVictis OS"
+  ],
+  "glance": {
+   "base": [
+    "Debian 13 (trixie)"
+   ],
+   "release": [
+    "Follows Debian 13",
+    "numbered VaeVictis releases"
+   ],
+   "packages": [
+    "APT",
+    "Debian’s repositories only"
+   ],
+   "desktop": [
+    "GNOME"
+   ],
+   "init": [
+    "systemd"
+   ],
+   "immutable": [
+    "No"
+   ],
+   "level": [
+    2,
+    "Intermediate"
+   ],
+   "cost": [
+    "Free",
+    "GPL-3.0"
+   ]
+  },
+  "good": [
+   "Leaving Windows for a desktop with privacy settings already made",
+   "Full-disk encryption and a firewall without setting them up yourself",
+   "A WireGuard VPN with a kill switch",
+   "Trying other systems in virtual machines: QEMU/KVM is built in"
+  ],
+  "bad": [
+   "Anonymity: there is no Tor",
+   "Secure Boot: not supported yet",
+   "High-risk use: its own tools are not independently audited",
+   "A project you need to last: it may stop at any time, its makers say"
+  ],
+  "defaults": {
+   "desktop": [
+    "GNOME 48",
+    "with Dash to Dock"
+   ],
+   "init": "systemd",
+   "fs": [
+    "ext4",
+    "xfs or btrfs offered"
+   ],
+   "boot": "GRUB",
+   "browser": "Firefox ESR",
+   "terminal": "Ptyxis",
+   "libc": "glibc",
+   "root": "sudo",
+   "secureboot": "No"
+  },
+  "pkg": {
+   "sites": [
+    [
+     "Debian packages",
+     "https://packages.debian.org/trixie/"
+    ]
+   ],
+   "how": "Plain Debian 13 with apt; security updates install by themselves. VaeVictis closed its own APT repository with 1.2, so everything now comes from Debian.",
+   "format": ".deb · repositories: Debian’s",
+   "cmds": [
+    [
+     "Install",
+     "sudo apt install <name>",
+     "install"
+    ],
+    [
+     "Remove",
+     "sudo apt remove <name>",
+     "remove"
+    ],
+    [
+     "Find",
+     "apt search <name>",
+     "find"
+    ],
+    [
+     "Update everything",
+     "sudo apt update && sudo apt full-upgrade",
+     "update"
+    ],
+    [
+     "Take or restore a snapshot",
+     "sudo v-snap",
+     "undo"
+    ]
+   ]
+  },
+  "editions": [
+   "GNOME · 64-bit PC"
+  ],
+  "get": {
+   "installer": "Its own, in a terminal, with disk encryption",
+   "live": "Yes",
+   "ram": "4 GB",
+   "disk": "20 GB"
+  },
+  "project": {
+   "by": "One person, as a hobby project",
+   "first": "2026",
+   "latest": [
+    "1.4",
+    "20 Dec 2026"
+   ],
+   "licence": "GPL-3.0"
+  },
+  "links": [
+   [
+    "Site",
+    "https://vaevictisos.org/"
+   ],
+   [
+    "Source",
+    "https://github.com/vaevictisos/vaevictis-os"
+   ],
+   [
+    "Threat model",
+    "https://github.com/vaevictisos/vaevictis-os/blob/main/THREAT-MODEL.md"
+   ],
+   [
+    "Discussions",
+    "https://github.com/vaevictisos/vaevictis-os/discussions"
+   ]
+  ],
+  "related": [
+   [
+    "Built from",
+    [
+     "Debian"
+    ]
+   ],
+   [
+    "Same job",
+    [
+     "Kicksecure",
+     "Tails",
+     "Zorin OS"
+    ]
+   ]
+  ],
+  "repo": "debian_13",
+  "repoNote": "Debian 13’s packages",
+  "checked": "2026-12",
+  "draft": false,
+  "aiMade": "Its maker says its own tools were written with AI assistants and reviewed with AI tools."
+ },
+ "github.com/myyc/vyy": {
+  "statusNote": "no new images since June 2026",
+  "since": "2025",
+  "line": "Arch Linux with GNOME, packed into an ostree image like Fedora Silverblue, with no package manager.",
+  "about": "vyy builds a GNOME Arch system from a pacstrap package list, with CachyOS’s kernel and packages tuned for AMD Zen 4, and turns it into an ostree image. You install Silverblue, Kinoite or Bazzite first, then switch to vyy with bootc, so the partitions, encryption and boot loader are Fedora’s. There is no package manager: to add software you fork the repository and edit the package list, or use Distrobox or Flatpak. Its author calls it a work in progress. The last commit was in March 2026 and the last image was built in June 2026.",
+  "tree": [
+   "Arch Linux",
+   "CachyOS",
+   "vyy"
+  ],
+  "glance": {
+   "base": [
+    "Arch Linux",
+    "CachyOS’s Zen 4 packages"
+   ],
+   "release": [
+    "Rolling",
+    "image builds stopped in June 2026"
+   ],
+   "packages": [
+    "None",
+    "system: ostree / bootc; apps: Flatpak, Distrobox"
+   ],
+   "desktop": [
+    "GNOME"
+   ],
+   "init": [
+    "systemd"
+   ],
+   "immutable": [
+    "Yes",
+    "an update can be rolled back"
+   ],
+   "level": [
+    3,
+    "Advanced"
+   ],
+   "cost": [
+    "Free",
+    "MIT licence"
+   ]
+  },
+  "good": [
+   "Seeing Arch run as an ostree image",
+   "AMD Zen 4 machines",
+   "Building your own image from a package list"
+  ],
+  "bad": [
+   "A computer you need kept up to date: no image since June 2026",
+   "Installing packages into the system: there is no package manager",
+   "A first Linux: you install Silverblue first, then switch",
+   "CPUs older than Zen 4, unless you build the image yourself"
+  ],
+  "defaults": {
+   "desktop": "GNOME",
+   "init": "systemd",
+   "fs": [
+    "Btrfs",
+    "from Silverblue’s installer"
+   ],
+   "boot": "GRUB",
+   "libc": "glibc",
+   "root": "sudo",
+   "secureboot": [
+    "Yes, after enrolling a key",
+    "the kernel is signed"
+   ]
+  },
+  "pkg": {
+   "sites": [
+    [
+     "Arch packages",
+     "https://archlinux.org/packages/"
+    ],
+    [
+     "Flathub",
+     "https://flathub.org/"
+    ]
+   ],
+   "how": "There is no package manager on the installed system. The image is built from a package list; change that list and rebuild to add to the system. Apps go in Flatpak or a Distrobox container.",
+   "format": "ostree image (bootc) · Flatpak",
+   "cmds": [
+    [
+     "Switch to vyy (from Silverblue)",
+     "sudo bootc switch ghcr.io/myyc/vyy-zen4:latest"
+    ],
+    [
+     "Update the system",
+     "sudo bootc upgrade",
+     "update"
+    ],
+    [
+     "Undo the last update",
+     "sudo bootc rollback",
+     "undo"
+    ],
+    [
+     "Install an app",
+     "flatpak install flathub <app>",
+     "install"
+    ],
+    [
+     "Another distro’s packages",
+     "distrobox create -n box -i archlinux"
+    ]
+   ]
+  },
+  "editions": [
+   "zen4 · AMD Zen 4 (built automatically)",
+   "zen3 and generic · build them yourself"
+  ],
+  "get": {
+   "installer": "None: install Silverblue, Kinoite or Bazzite, then switch with bootc"
+  },
+  "project": {
+   "founder": "myyc",
+   "by": "One developer",
+   "first": "2025",
+   "latest": [
+    "Image 20260613",
+    "13 Jun 2026"
+   ],
+   "licence": "MIT"
+  },
+  "links": [
+   [
+    "Source",
+    "https://github.com/myyc/vyy"
+   ]
+  ],
+  "related": [
+   [
+    "Built from",
+    [
+     "Arch Linux",
+     "CachyOS"
+    ]
+   ],
+   [
+    "Same idea",
+    [
+     "Arkane Linux",
+     "Bazzite",
+     "KDE Linux"
+    ]
+   ]
+  ],
+  "checked": "2026-12",
+  "draft": false,
+  "aiMade": "Its author calls it a largely vibe-coded attempt; the README, he says, is not AI-written."
+ },
+ "zainiumdynamics.tech": {
+  "statusNote": "early development",
+  "since": "2026",
+  "line": "An independent Linux built from scratch on musl, with a sealed base even root cannot change and the COSMIC desktop.",
+  "about": "Zainium OS builds its whole base from its own recipes, against musl, and has no /usr at the root: the system lives in layers under /overlayer, laid out by its own Dualayer Hierarchy Standard. The base is sealed with fs-verity, so the kernel refuses to change it, and base upgrades are applied at the next boot and undone if they fail. glibc installs beside musl for prebuilt software. Its package manager, zex, installs its own packages and can also take them from Void, Alpine and Chimera. It is a rolling release made by one person, started in January 2026.",
+  "tree": [
+   "Independent",
+   "Zainium OS"
+  ],
+  "glance": {
+   "base": [
+    "Independent",
+    "built from source"
+   ],
+   "release": [
+    "Rolling",
+    "dated ISO snapshots"
+   ],
+   "packages": [
+    "zex",
+    "its own; also installs from Void, Alpine, Chimera"
+   ],
+   "desktop": [
+    "COSMIC"
+   ],
+   "init": [
+    "systemd"
+   ],
+   "immutable": [
+    "Yes",
+    "sealed base; your packages stay changeable"
+   ],
+   "level": [
+    2,
+    "Intermediate"
+   ],
+   "cost": [
+    "Free",
+    "GPL-3.0"
+   ]
+  },
+  "good": [
+   "Running AI agents and untrusted code on a base they cannot change",
+   "Seeing a Linux without /usr, built on musl",
+   "Base upgrades that undo themselves if they fail"
+  ],
+  "bad": [
+   "A computer you rely on: it is young and made by one person",
+   "Secure Boot: it must be turned off",
+   "Software that hard-codes /usr in a static binary",
+   "ARM or other non-x86 hardware"
+  ],
+  "defaults": {
+   "desktop": "COSMIC",
+   "display": "Wayland",
+   "init": "systemd",
+   "libc": [
+    "musl",
+    "glibc installable beside it"
+   ],
+   "boot": "Limine",
+   "browser": "Firefox",
+   "store": "COSMIC Store (Flathub)",
+   "root": "elevate",
+   "secureboot": "No"
+  },
+  "pkg": {
+   "sites": [
+    [
+     "Zainium packages",
+     "https://zainiumdynamics.tech/packages"
+    ],
+    [
+     "Flathub",
+     "https://flathub.org/"
+    ]
+   ],
+   "how": "zex installs, removes, updates and audits packages, checking signatures and every shared library before it changes anything. It prefers Zainium’s own packages and can adapt ones from Void, Alpine and Chimera. Desktop apps come from Flathub through the COSMIC Store. Commands that change the system run through elevate, its sudo.",
+   "format": ".zex · also .xbps and .apk · Flatpak",
+   "cmds": [
+    [
+     "Install",
+     "elevate zex install <name>",
+     "install"
+    ],
+    [
+     "Remove",
+     "elevate zex remove <name>",
+     "remove"
+    ],
+    [
+     "Find",
+     "zex search <name>",
+     "find"
+    ],
+    [
+     "Update everything",
+     "elevate zex update",
+     "update"
+    ],
+    [
+     "Undo a package change",
+     "elevate zex rollback <tx_id>",
+     "undo"
+    ],
+    [
+     "Undo a base upgrade",
+     "elevate zex syshub --rollback",
+     "undo"
+    ],
+    [
+     "Install an app",
+     "elevate flatpak install flathub <app>"
+    ]
+   ]
+  },
+  "get": {
+   "installer": "Graphical, with dual boot and disk encryption",
+   "live": "Yes",
+   "size": "3.5 GB",
+   "ram": "4 GB",
+   "disk": "20 GB"
+  },
+  "project": {
+   "founder": "Ali Zain",
+   "by": "Zainium Dynamics: one person",
+   "first": "2026",
+   "latest": [
+    "ISO 2026.12.13",
+    "13 Dec 2026"
+   ],
+   "licence": "GPL-3.0"
+  },
+  "links": [
+   [
+    "Site",
+    "https://zainiumdynamics.tech/"
+   ],
+   [
+    "Docs",
+    "https://zainiumdynamics.tech/docs"
+   ],
+   [
+    "Source",
+    "https://github.com/Zainium-Dynamics"
+   ],
+   [
+    "How it is built",
+    "https://zainiumdynamics.tech/news/how-zainium-is-built"
+   ]
+  ],
+  "related": [
+   [
+    "Borrows from",
+    [
+     "Void Linux",
+     "Alpine Linux",
+     "Chimera Linux"
+    ]
+   ],
+   [
+    "Same desktop",
+    [
+     "Pop!_OS"
+    ]
+   ],
+   [
+    "Same idea",
+    [
+     "LevitateOS",
+     "secureblue"
+    ]
+   ]
+  ],
+  "checked": "2026-12",
+  "draft": false,
+  "aiMade": "Its maker says AI tools were used extensively; they help write and fix some code."
+ },
+ "qdistro.org": {
+  "statusNote": "early development",
+  "since": "2026",
+  "line": "openSUSE Tumbleweed with Qubes-style isolation: each app or context in its own silo, on one owner’s desktop.",
+  "about": "qdistro is an overlay on stock openSUSE Tumbleweed, not a fork: one script installs it. It separates work, personal and throwaway contexts into silos, with several tiers of isolation that trade safety for memory: an SELinux context, a rootless Podman container, a separate user, a gVisor sandbox or a KVM virtual machine. Its own Wayland compositor and a shell forked from Noctalia draw the windows, and one admin user approves anything that crosses between silos. The userspace is Python and Qt so that people and language models can change it. There is no signed release and no public download yet.",
+  "tree": [
+   "openSUSE",
+   "openSUSE Tumbleweed",
+   "qdistro"
+  ],
+  "glance": {
+   "base": [
+    "openSUSE Tumbleweed",
+    "an overlay, not a fork"
+   ],
+   "release": [
+    "Rolling",
+    "follows Tumbleweed"
+   ],
+   "packages": [
+    "zypper",
+    "Tumbleweed’s repositories"
+   ],
+   "desktop": [
+    "qdwin",
+    "its own Wayland compositor and shell"
+   ],
+   "init": [
+    "systemd"
+   ],
+   "immutable": [
+    "No",
+    "Btrfs snapshots with Snapper"
+   ],
+   "level": [
+    3,
+    "Advanced"
+   ],
+   "cost": [
+    "Free",
+    "GPL-3.0"
+   ]
+  },
+  "good": [
+   "Trying Qubes-style app isolation without Xen",
+   "Developers who want to change the desktop with an LLM",
+   "Testing in a virtual machine with nested KVM"
+  ],
+  "bad": [
+   "Any computer you rely on: there is no signed release",
+   "Getting it ready-made: no public image is published yet",
+   "Security you can count on: its author says much of the code was not reviewed"
+  ],
+  "defaults": {
+   "desktop": [
+    "qdwin",
+    "libweston compositor, qdshell shell"
+   ],
+   "display": "Wayland",
+   "init": "systemd",
+   "fs": "Btrfs",
+   "boot": "GRUB",
+   "libc": "glibc",
+   "root": "sudo"
+  },
+  "pkg": {
+   "sites": [
+    [
+     "openSUSE software",
+     "https://software.opensuse.org/"
+    ]
+   ],
+   "how": "Tumbleweed’s zypper and repositories keep working underneath; Btrfs and Snapper can roll the system back. Apps are started inside silos through qdistro’s own tools.",
+   "format": ".rpm · repositories: openSUSE Tumbleweed’s",
+   "cmds": [
+    [
+     "Install",
+     "sudo zypper install <name>",
+     "install"
+    ],
+    [
+     "Remove",
+     "sudo zypper remove <name>",
+     "remove"
+    ],
+    [
+     "Find",
+     "zypper search <name>",
+     "find"
+    ],
+    [
+     "Update everything",
+     "sudo zypper dup",
+     "update"
+    ],
+    [
+     "Install qdistro on Tumbleweed",
+     "sudo bash scripts/install/qdistro-bootstrap.sh --profile=dev"
+    ]
+   ]
+  },
+  "get": {
+   "installer": "A script run on an installed Tumbleweed; a raw tester image is planned"
+  },
+  "project": {
+   "founder": "Jan Kotek",
+   "first": "2026",
+   "latest": [
+    "0.1.0",
+    "tester image, not published"
+   ],
+   "licence": "GPL-3.0-or-later"
+  },
+  "links": [
+   [
+    "Site",
+    "https://qdistro.org/"
+   ],
+   [
+    "Status",
+    "https://qdistro.org/status/"
+   ],
+   [
+    "Source",
+    "https://github.com/qdistro/qdistro"
+   ],
+   [
+    "Forum thread",
+    "https://forum.qubes-os.org/t/qdistro-vibe-coded-linux-desktop-with-vm-app-isolation/42431"
+   ]
+  ],
+  "related": [
+   [
+    "Built from",
+    [
+     "openSUSE"
+    ]
+   ],
+   [
+    "Same idea",
+    [
+     "Qubes OS"
+    ]
+   ]
+  ],
+  "repo": "opensuse_tumbleweed",
+  "repoNote": "openSUSE Tumbleweed’s packages",
+  "checked": "2026-12",
+  "draft": false,
+  "aiMade": "Its author says it is vibe-coded: most code was written by an agent, not reviewed."
  }
 }

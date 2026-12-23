@@ -224,7 +224,7 @@ td .cmd { border: 0; background: none; padding: 0; }
 .cmd.copied { border-color: var(--ok); }
 .missing:not(.na) { color: var(--text-muted); }
 /* versions: name on the left, number on the right */
-.vers-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 6px 24px; align-items: start; }
+.vers-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 6px 24px; align-items: start; }
 .vers-g { font-family: var(--mono); font-size: var(--fs-label); color: var(--accent); margin: 0 0 2px; }
 .vers { list-style: none; margin: 0; padding: 0; font-size: var(--fs-sm); }
 .vers li { display: flex; align-items: baseline; gap: 8px; padding: 2px 0; border-bottom: 1px solid var(--border); }
@@ -276,7 +276,57 @@ td .cmd { border: 0; background: none; padding: 0; }
 }
 
 .filters-done { justify-content: center; }
-.finder .loadout .privacy-line { margin-top: auto; }
 
 .pk-sites .ex-label { font-family: var(--mono); font-size: var(--fs-label); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }
 .short-hero h1 .gold { display: block; }
+
+/* ---------- wide screens: the pool panel stays in view, as on the first page ----------
+   Families, what it runs on and discontinued projects sit in their own column, so the
+   main menu reads at a glance; the list is beside them and the sheet takes the rest. */
+@media (min-width: 1200px) {
+  .finder { grid-template-columns: 292px minmax(240px, 264px) minmax(0, 1fr); }
+  .finder .loadout {
+    display: flex; position: static; width: auto; z-index: auto; box-shadow: none;
+    padding: 20px 18px; gap: 18px; border-right: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-card) 82%, transparent);
+  }
+  .filters-btn, .filters-done { display: none; }
+}
+/* nothing open yet: one title, one button */
+.sheet .short-hero { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 0; }
+.short-hero .btn-primary { height: 46px; padding: 0 34px; font-size: var(--fs-body); }
+.sheet-in:has(> .short-hero) { min-height: 100%; }
+.sheet-in > .short-hero { flex: 1; }
+/* families as icons above the list, where the panel does not fit */
+.fam-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.fam-i { display: grid; place-items: center; height: 34px; padding: 0; cursor: pointer; border-radius: 8px; background: var(--bg-elev); border: 1px solid var(--border); transition: border-color .15s, background .15s; }
+.fam-i img { width: 20px; height: 20px; object-fit: contain; filter: grayscale(1) opacity(.45); transition: filter .15s; }
+.fam-i:hover { border-color: var(--accent-dim); }
+.fam-i[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-faint); }
+.fam-i[aria-pressed="true"] img { filter: none; }
+.fam-i:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 1200px) { .fam-strip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fam-i, .fam-i img { transition: none; } }
+
+/* ---------- home: a one-line bar, then systems as cards ---------- */
+.home-bar { display: flex; align-items: center; gap: 16px 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.home-bar > div { flex: 1; min-width: 0; }
+.home-h { margin: 0; font: 900 var(--fs-h2) var(--display); color: var(--text); }
+.home-lede { margin: 2px 0 0; color: var(--text-sec); font-size: var(--fs-sec); }
+.home-bar .btn-primary { flex: none; }
+.home-sec { margin-top: 4px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.card {
+  display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 10px 12px; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elev); color: var(--text); font: inherit;
+  transition: border-color .15s, background .15s;
+}
+.card:hover, .card:focus-visible { border-color: var(--accent); background: var(--accent-faint); outline: none; }
+.card-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.card-top img { width: 22px; height: 22px; object-fit: contain; background: #f4f4f5; border-radius: 5px; padding: 2px; box-sizing: border-box; flex: none; }
+.card-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 var(--fs-body) var(--sans); }
+.card-top small { font: 400 var(--fs-label) var(--mono); color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+.card-line { font-size: var(--fs-sm); line-height: 1.4; color: var(--text-sec); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card-facts { font: 400 var(--fs-label) var(--mono); color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 640px) { .home-bar { flex-wrap: wrap; } .cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }

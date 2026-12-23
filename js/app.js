@@ -435,6 +435,8 @@
         kick.appendChild(el('span', 'pill ' + (c.eol ? 'err' : 'ok'), c.eol ? tr('Discontinued') : tr('Active') + (d.statusNote ? ' · ' + d.statusNote : '')));
         if (d.since) kick.appendChild(el('span', 'pill muted num', d.until ? d.since + ' – ' + d.until : fill(tr('Since {year}'), { year: d.since })));
         if (c.known) kick.appendChild(el('span', 'pill muted', tr('Well known')));
+        if (d.aiMade) { const p = el('span', 'pill warn', tr('Made with AI')); p.title = d.aiMade; kick.appendChild(p); }
+        if (d.ai) { const p = el('span', 'pill muted', tr('AI built in')); p.title = d.ai; kick.appendChild(p); }
         if (d.draft) kick.appendChild(el('span', 'pill warn', tr('Draft: not yet checked')));
         top.appendChild(kick);
         hb.appendChild(top);
@@ -536,7 +538,15 @@
         const cols = el('div', 'sx-cols');
         root.appendChild(cols);
         total++;
-        if (d.about) { filled++; const a = sec(tr('What it is')); a.appendChild(el('p', 'sx-about', d.about)); cols.appendChild(a); } else todo.push(tr('what it is'));
+        if (d.about) {
+            filled++;
+            const a = sec(tr('What it is'));
+            a.appendChild(el('p', 'sx-about', d.about));
+            // how AI is part of it, in its makers' words
+            if (d.aiMade) a.appendChild(el('p', 'sx-ai', tr('Made with AI') + ': ' + d.aiMade));
+            if (d.ai) a.appendChild(el('p', 'sx-ai', tr('AI built in') + ': ' + d.ai));
+            cols.appendChild(a);
+        } else todo.push(tr('what it is'));
         [['good', d.goodTitle || 'Good for', 'yes'], ['bad', d.badTitle || 'Think twice if', 'no']].forEach((f) => {
             total++;
             if (!d[f[0]]) { todo.push(tr(f[1]).toLowerCase()); return; }

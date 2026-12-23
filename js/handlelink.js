@@ -119,6 +119,7 @@ var links = {
             { url: "https://vyos.io/", name: "VyOS", cpu: "x64 arm" }, // Debian based router and firewall OS
             { url: "https://osmc.tv/", name: "OSMC", cpu: "arm" }, // Debian based media centre around Kodi
             { url: "https://www.debian.org/ports/hurd/", name: "Debian GNU/Hurd", cpu: "x64 x86" }, // Debian on the GNU Hurd kernel instead of Linux
+            { url: "https://vaevictisos.org/", name: "VaeVictis OS" }, // Made with AI, by its makers’ own account (added Dec 2026)
         ], // debian links
         3: [
             { url: "https://linuxkamarada.com/", name: "Linux Kamarada" }, // Moving from openSUSE Leap to Manjaro (announced Oct 2025)
@@ -159,6 +160,7 @@ var links = {
             { url: "https://archlinuxarm.org/", name: "Arch Linux ARM", cpu: "arm" }, // The ARM port of Arch
             { url: "https://archlinux32.org/", name: "Arch Linux 32", cpu: "x86" }, // Keeps Arch going on 32-bit PCs
             { url: "https://web.obarun.org/", name: "Obarun" }, // Arch based, no systemd: its own 66 init tools; active Nov 2026
+            { url: "https://github.com/myyc/vyy", name: "vyy" }, // Made with AI, by its makers’ own account (added Dec 2026)
         ], // arch links
         4: [
             { url: "https://www.gentoo.org/", name: "Gentoo Linux", cpu: "x64 x86 arm riscv ppc", tier: "common" },
@@ -211,7 +213,8 @@ var links = {
             { url: "https://www.opensuse.org/", name: "openSUSE", cpu: "x64 arm ppc", tier: "common" },
             { url: "https://easynas.org/", name: "EasyNAS" },
             { url: "https://get.regataos.com.br/", name: "Regata OS" }, //Gaming focused distro based on OpenSuse Leap
-            { url: "https://aeondesktop.github.io/", name: "openSUSE Aeon" } //openSUSE Aeon, immutable GNOME on MicroOS
+            { url: "https://aeondesktop.github.io/", name: "openSUSE Aeon" }, //openSUSE Aeon, immutable GNOME on MicroOS
+            { url: "https://qdistro.org/", name: "qdistro" }, // Made with AI, by its makers’ own account (added Dec 2026)
         ], // suse links
         7: [
             { url: "http://www.slackware.com/", name: "Slackware", cpu: "x64 x86 arm", tier: "common" },
@@ -320,6 +323,8 @@ var links = {
             { url: "https://managarm.org/", name: "Managarm", cpu: "x64 arm riscv" }, // Asynchronous microkernel OS that runs Linux software
             { url: "https://fuchsia.dev/", name: "Fuchsia", cpu: "x64 arm" }, // Google's open source OS on the Zircon kernel
             { url: "https://www.dilos.org/", name: "DilOS" }, // illumos with Debian packaging
+            { url: "https://levitateos.org/", name: "LevitateOS" }, // Made with AI, by its makers’ own account (added Dec 2026)
+            { url: "https://zainiumdynamics.tech/", name: "Zainium OS" }, // Made with AI, by its makers’ own account (added Dec 2026)
         ] // other links
     },
     eol: {

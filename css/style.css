@@ -388,3 +388,4 @@ td .cmd { border: 0; background: none; padding: 0; }
   .st-h { font-size: var(--fs-h1); }
   .motion-btn { top: auto; bottom: 10px; }
 }
+.sx-ai { margin: 8px 0 0; padding-left: 10px; border-left: 2px solid var(--accent-dim); font-size: var(--fs-sm); color: var(--text-sec); }

@@ -263,13 +263,12 @@ td .cmd { border: 0; background: none; padding: 0; }
 .finder { grid-template-columns: minmax(0, 1fr); overflow: hidden; }
 .finder .sheet { display: none; }
 
-/* The start: headline, where to look and the button on the left; the card stack on the right. */
+/* The start: headline, where to look and the button, in one centred column. */
 .start {
   --tall: max(0px, 100vh - 900px);
   min-height: 0; overflow-y: auto; overscroll-behavior: contain;
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr); align-items: center;
-  gap: 24px clamp(24px, 5vw, 72px); padding: clamp(20px, 4vh, 56px) clamp(20px, 5vw, 72px);
-  width: min(1240px, 100%); margin: 0 auto;
+  display: flex; flex-direction: column; justify-content: safe center;
+  padding: clamp(20px, 4vh, 56px) 20px; width: min(820px, 100%); margin: 0 auto;
 }
 .st-copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .st-h { margin: 0; font: 900 var(--fs-hero) / 1 var(--display); text-transform: uppercase; letter-spacing: -.01em; color: var(--text); }
@@ -289,40 +288,8 @@ td .cmd { border: 0; background: none; padding: 0; }
 .lo-go .kbd { font-size: var(--fs-micro); }
 .go-btn .kbd { background: rgba(0, 0, 0, .18); border-color: rgba(0, 0, 0, .3); color: inherit; }
 
-/* the card stack */
-.reel { position: relative; height: min(460px, 60vh); display: grid; place-items: center; }
-.reel-card {
-  position: absolute; width: min(270px, 80%); aspect-ratio: 3 / 4; border-radius: 14px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px;
-  background: linear-gradient(160deg, var(--bg-elev), var(--bg-card)); border: 1px solid var(--border);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, .55);
-}
-.reel-card.ghost { justify-content: flex-start; }
-.reel-card.ghost img { width: 26%; aspect-ratio: 1; object-fit: contain; padding: 4%; border-radius: 18%; background: #f4f4f5; opacity: .55; }
-.reel-card.g1 { transform: translate(-22%, 4%) rotate(-9deg); align-items: flex-start; }
-.reel-card.g2 { transform: translate(22%, 6%) rotate(8deg); align-items: flex-end; }
-.reel-card.top { border-color: var(--accent-dim); background: radial-gradient(120% 80% at 50% 0%, var(--accent-faint), transparent 60%), linear-gradient(160deg, var(--bg-elev), var(--bg-card)); transition: transform .2s, box-shadow .25s, border-color .25s; }
-.reel-icon { width: 46%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 18%; background: #f4f4f5; box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
-.reel-icon img { width: 72%; height: 72%; object-fit: contain; }
-.reel-name { font: 900 var(--fs-h2) / 1.1 var(--display); text-align: center; color: var(--text); overflow-wrap: anywhere; }
-.reel-fam { font: 400 var(--fs-label) var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--text-muted); text-align: center; }
-.reel-card.top.spin { transform: scale(.97); }
-.reel-card.top.spin .reel-icon { animation: reel-tick .09s linear infinite alternate; }
-.reel-card.top.hit { transform: scale(1.04); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 60px var(--accent-glow), 0 30px 60px rgba(0, 0, 0, .55); }
-.reel-card.top.hit .reel-name { color: var(--accent); }
-@keyframes reel-tick { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
-
-/* narrower: the stack goes above the panel, smaller */
-@media (max-width: 960px) {
-  .start { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .reel { order: -1; height: 210px; }
-  .reel-card { width: 150px; padding: 12px; gap: 8px; }
-  .reel-name { font-size: var(--fs-h3); }
-  .st-copy { order: 0; }
-}
 @media (max-width: 640px) {
   .start { padding-bottom: 0; }
-  .reel-card { box-shadow: 0 14px 30px rgba(0, 0, 0, .5); }
   /* the button stays in reach at the bottom of the screen */
   .lo-go { position: sticky; bottom: 0; z-index: 2; margin: 0 -20px; padding: 12px 20px 14px; background: linear-gradient(transparent, var(--bg) 30%); }
   .start .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -341,9 +308,6 @@ td .cmd { border: 0; background: none; padding: 0; }
 @media (max-width: 640px) {
   .sheet-bar { padding: 8px 12px; }
   .sheet-bar .tray { margin-left: 0; width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reel-card.top, .reel-card.top.spin .reel-icon { transition: none; animation: none; }
 }
 
 /* ---------- search by name, over the page ---------- */

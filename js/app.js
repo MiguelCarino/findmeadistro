@@ -277,7 +277,6 @@
         $('nAll').textContent = n;
         $('randomBtn').disabled = n === 0;
         $('againBtn').disabled = n === 0;
-        if (!state.cur && state.view !== 'compare' && !spinning) renderReel();
     }
 
     // ---------- list ----------
@@ -670,50 +669,9 @@
         closePop();
         paint();
     }
-    // ---------- the card stack on the start ----------
-    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-    const still = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let spinning = false;
-    function showCard(i) {
-        $('reelImg').src = i ? i.icon : 'logo.svg';
-        $('reelName').textContent = i ? i.name : '?';
-        $('reelFam').textContent = i ? famName(i) + (i.eol ? ' · ' + tr('ended') : '') : '';
-    }
-    // At rest: the top card waits with a question mark; the two behind it show the pool.
-    function renderReel() {
-        const pool = CATALOG.filter(inFilters);
-        $('reelTop').classList.remove('hit', 'spin');
-        showCard(null);
-        $('reelFam').textContent = pool.length ? fill(tr(pool.length === 1 ? '{n} system' : '{n} systems'), { n: pool.length }) : tr('No system matches these filters.');
-        ['ghost1', 'ghost2'].forEach((g) => { const i = pool.length ? pick(pool) : null; $(g).src = i ? i.icon : 'logo.svg'; });
-    }
-    // From the start the top card spins through the pool, slowing down, and lands on
-    // the pick before its sheet opens. Reduced motion, or a sheet already open: straight there.
     function random() {
-        if (spinning) return;
         const all = CATALOG.filter(inFilters).filter((i) => i !== state.cur);
-        if (!all.length) return;
-        const target = pick(all);
-        if (state.cur || state.view === 'compare' || still()) { open(target); return; }
-        spinning = true;
-        $('randomBtn').disabled = true;
-        const top = $('reelTop');
-        top.classList.add('spin');
-        let step = 0;
-        const steps = 16;
-        const tick = () => {
-            step++;
-            if (step < steps) {
-                showCard(pick(all));
-                setTimeout(tick, 35 + step * step * 0.9);
-                return;
-            }
-            showCard(target);
-            top.classList.remove('spin');
-            top.classList.add('hit');
-            setTimeout(() => { spinning = false; open(target); }, 520);
-        };
-        tick();
+        if (all.length) open(all[Math.floor(Math.random() * all.length)]);
     }
     // ---------- search by name, over the page ----------
     let popFrom = null;

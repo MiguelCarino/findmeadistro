@@ -71,40 +71,57 @@
     <button type="button" class="cs-btn" id="startOver" data-i18n>Start over</button>
   </div>
 
-  <!-- Two screens. First the pool: families, what it runs on, discontinued
+  <!-- Two screens. First the start: families, what it runs on, discontinued
        projects, and one button that opens a system at random. Then that
        system's sheet (or a comparison), with a bar to go back, pick another
        or search by name. The search opens over the page. -->
   <main class="play-stage finder" id="stage">
 
-    <aside class="loadout" id="loadout" aria-labelledby="poolTitle">
-      <div class="lo-head"><h2 class="lo-kicker" id="poolTitle" data-i18n>Showing</h2></div>
-      <div class="lo-count"><span class="lo-n" id="poolN">0</span> <span class="lo-unit" id="poolOf"></span></div>
+    <!-- The start: a headline, where to look, and the button. The card stack on
+         the right shows the pool; the button spins its top card, then opens
+         the system it lands on. -->
+    <section class="start" id="start" aria-labelledby="startTitle">
+      <div class="st-copy">
+        <h1 class="st-h" id="startTitle"><span data-i18n>Find a distro</span> <span class="gold" data-i18n>you have not tried yet.</span></h1>
+        <p class="st-lede"><span class="lo-n num" id="poolN">0</span> <span id="poolOf"></span></p>
 
-      <section class="lo-sec" aria-labelledby="qFamily">
-        <div class="lo-title"><h3 id="qFamily" data-i18n>Families</h3><button type="button" class="lo-all" id="famAll">None</button></div>
-        <div class="fam-grid" role="group" aria-labelledby="qFamily" id="famGrid"></div>
-      </section>
-
-      <section class="lo-sec" aria-labelledby="qCpu">
-        <div class="lo-title"><h3 id="qCpu" data-i18n>Runs on</h3><button type="button" class="lo-all" id="cpuAll">None</button></div>
-        <div class="chip-row" role="group" aria-labelledby="qCpu" id="cpuRow"></div>
-      </section>
-
-      <section class="lo-sec" aria-labelledby="qEol">
-        <div class="lo-title"><h3 id="qEol" data-i18n>Discontinued projects</h3></div>
-        <div class="seg" role="group" aria-labelledby="qEol" id="eolSeg">
-          <button type="button" class="seg-btn" data-eol="off" aria-pressed="true" data-i18n>Leave out</button>
-          <button type="button" class="seg-btn" data-eol="on" aria-pressed="false" data-i18n>Include</button>
-          <button type="button" class="seg-btn" data-eol="only" aria-pressed="false" data-i18n>Only</button>
+        <div class="loadout" id="loadout">
+          <section class="lo-sec" aria-labelledby="qFamily">
+            <div class="lo-title"><h3 id="qFamily" data-i18n>Families</h3><button type="button" class="lo-all" id="famAll">None</button></div>
+            <div class="fam-grid" role="group" aria-labelledby="qFamily" id="famGrid"></div>
+          </section>
+          <div class="lo-row">
+            <section class="lo-sec" aria-labelledby="qCpu">
+              <div class="lo-title"><h3 id="qCpu" data-i18n>Runs on</h3><button type="button" class="lo-all" id="cpuAll">None</button></div>
+              <div class="chip-row" role="group" aria-labelledby="qCpu" id="cpuRow"></div>
+            </section>
+            <section class="lo-sec" aria-labelledby="qEol">
+              <div class="lo-title"><h3 id="qEol" data-i18n>Discontinued projects</h3></div>
+              <div class="seg" role="group" aria-labelledby="qEol" id="eolSeg">
+                <button type="button" class="seg-btn" data-eol="off" aria-pressed="true" data-i18n>Leave out</button>
+                <button type="button" class="seg-btn" data-eol="on" aria-pressed="false" data-i18n>Include</button>
+                <button type="button" class="seg-btn" data-eol="only" aria-pressed="false" data-i18n>Only</button>
+              </div>
+            </section>
+          </div>
         </div>
-      </section>
 
-      <div class="lo-go">
-        <button type="button" class="btn btn-primary" id="randomBtn" title="Space" data-i18n>Find me a distro</button>
-        <button type="button" class="btn" id="searchHome" title="/" data-i18n>Search by name</button>
+        <div class="lo-go">
+          <button type="button" class="btn btn-primary go-btn" id="randomBtn"><span data-i18n>Find me a distro</span> <kbd class="kbd">Space</kbd></button>
+          <button type="button" class="btn" id="searchHome"><span data-i18n>Search by name</span> <kbd class="kbd">/</kbd></button>
+        </div>
       </div>
-    </aside>
+
+      <div class="reel" id="reel" aria-hidden="true">
+        <div class="reel-card ghost g2"><img alt="" id="ghost2"></div>
+        <div class="reel-card ghost g1"><img alt="" id="ghost1"></div>
+        <div class="reel-card top" id="reelTop">
+          <div class="reel-icon"><img alt="" id="reelImg" src="logo.svg"></div>
+          <div class="reel-name" id="reelName">?</div>
+          <div class="reel-fam" id="reelFam"></div>
+        </div>
+      </div>
+    </section>
 
     <section class="sheet" id="sheet" aria-live="polite" aria-labelledby="sxName">
       <div class="sheet-bar">

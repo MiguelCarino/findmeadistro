@@ -79,6 +79,10 @@
 
     <!-- The start: a headline, where to look, and the button that opens a
          system at random. -->
+    <!-- Distro logos drifting up behind the start (js/app.js); decorative. -->
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <button type="button" class="motion-btn" id="motionBtn" aria-pressed="false">Pause motion</button>
+
     <section class="start" id="start" aria-labelledby="startTitle">
       <div class="st-copy">
         <h1 class="st-h" id="startTitle"><span data-i18n>Find a distro</span> <span class="gold" data-i18n>you have not tried yet.</span></h1>
@@ -103,6 +107,10 @@
               </div>
             </section>
           </div>
+          <section class="lo-sec" aria-labelledby="qMore">
+            <div class="lo-title"><h3 id="qMore" data-i18n>More</h3></div>
+            <div class="more-row" id="moreRow"></div>
+          </section>
         </div>
 
         <div class="lo-go">

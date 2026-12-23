@@ -5543,7 +5543,8 @@
   ],
   "checked": "2026-12",
   "draft": false,
-  "repo": "deepin_25"
+  "repo": "deepin_25",
+  "ai": "UOS AI, an assistant built into the desktop"
  },
  "crunchbangplusplus.org": {
   "since": "2015",
@@ -10495,7 +10496,8 @@
   "checked": "2026-12",
   "draft": false,
   "repo": "debian_13",
-  "repoNote": "Debian 13’s packages"
+  "repoNote": "Debian 13’s packages",
+  "ai": "tools to run language models and AI agents offline"
  },
  "makululinux.com": {
   "since": "2013",
@@ -10618,7 +10620,8 @@
   ],
   "checked": "2026-12",
   "draft": true,
-  "repo": null
+  "repo": null,
+  "ai": "Electra, an AI assistant built into the desktop"
  },
  "emmabuntus.org": {
   "since": "2011",
@@ -17790,7 +17793,8 @@
   "checked": "2026-12",
   "draft": false,
   "repo": "arch",
-  "repoNote": "Arch’s packages"
+  "repoNote": "Arch’s packages",
+  "ai": "Nyarch Assistant, an AI companion that can run locally"
  },
  "linux.kde.org": {
   "statusNote": "alpha",

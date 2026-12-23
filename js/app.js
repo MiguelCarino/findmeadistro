@@ -30,6 +30,12 @@
     const CPUS = { x64: '64-bit PC', x86: '32-bit PC', arm: 'ARM', riscv: 'RISC-V', ppc: 'PowerPC', retro: 'Retro chips' };
     const CPU_KEYS = Object.keys(CPUS);
     const EOL = ['off', 'on', 'only'];
+    // More ways to narrow the pool, read from each system's sheet: [state key, label, [value, label]…].
+    const MORE = [
+        ['rel', 'Releases', [['any', 'Any'], ['rolling', 'Rolling'], ['fixed', 'Fixed']]],
+        ['imm', 'Read-only system', [['any', 'Any'], ['yes', 'Yes'], ['no', 'No']]],
+        ['lvl', 'To install', [['any', 'Any'], ['1', 'Beginner'], ['2', 'Intermediate'], ['3', 'Advanced']]],
+    ];
     const CMP_MAX = 3;
     const RECENT_MAX = 30;
     const STORE = { fav: 'fmad-favourites', recent: 'fmad-recent' };
@@ -90,11 +96,19 @@
             if (BY_ID.has(id)) return;
             const item = {
                 id, url, name: e.name || id, family: fam, eol: list === 'eol',
-                cpu: (e.cpu || 'x64').split(/\s+/), known: e.tier === 'common',
+                cpu: (e.cpu || 'x64').split(/\s+/), known: e.tier === 'common', ownIcon: OWN_ICONS.has(iconKey(id)),
                 icon: OWN_ICONS.has(iconKey(id)) ? 'img/d/' + iconKey(id) + '.webp' : FAMILIES[fam].icon,
             };
             item.sheet = ALL_SHEETS[id] || {};
             item.pkgSites = (item.sheet.pkg && item.sheet.pkg.sites) || ALL_PKG_SITES[item.name] || null;
+            // what the extra filters read, once
+            const g = item.sheet.glance || {};
+            const word = (v) => String(Array.isArray(v) ? v[0] : v || '').toLowerCase();
+            const rel = word(g.release), imm = word(g.immutable);
+            item.rel = !rel ? '' : rel.includes('roll') ? 'rolling' : 'fixed';
+            item.imm = /^(yes|atomic|mostly)/.test(imm) ? 'yes' : /^no/.test(imm) ? 'no' : '';
+            item.lvl = Array.isArray(g.level) ? String(g.level[0]) : '';
+            item.ai = !!item.sheet.ai;
             CATALOG.push(item);
             BY_ID.set(id, item);
             if (!BY_NAME.has(item.name)) BY_NAME.set(item.name, item);
@@ -105,7 +119,7 @@
     const famName = (i) => tr(FAMILIES[i.family].name);
 
     // ---------- state ----------
-    const defaults = () => ({ fams: new Set(FAM_KEYS), cpus: new Set(CPU_KEYS), eol: 'off' });
+    const defaults = () => ({ fams: new Set(FAM_KEYS), cpus: new Set(CPU_KEYS), eol: 'off', rel: 'any', imm: 'any', lvl: 'any', ai: false });
     const state = Object.assign(defaults(), { tab: 'all', find: '', cur: null, cmp: [], view: 'sheet', diffOnly: false });
 
     function load(key) {
@@ -118,7 +132,11 @@
     let recent = load(STORE.recent).filter((id) => BY_ID.has(id));
 
     const matchEol = (i) => (state.eol === 'off' ? !i.eol : state.eol === 'only' ? i.eol : true);
-    const inFilters = (i) => state.fams.has(i.family) && matchEol(i) && i.cpu.some((c) => state.cpus.has(c));
+    // Every filter but `skip` (so a family tile can count what it would add).
+    const passes = (i, skip) => (skip === 'fam' || state.fams.has(i.family)) && matchEol(i)
+        && (skip === 'cpu' || i.cpu.some((c) => state.cpus.has(c)))
+        && MORE.every(([k]) => state[k] === 'any' || i[k] === state[k]) && (!state.ai || i.ai);
+    const inFilters = (i) => passes(i);
     function shown() {
         const base = state.tab === 'fav' ? CATALOG.filter((i) => favs.has(i.id))      // favourites ignore the filters
             : state.tab === 'recent' ? recent.map((id) => BY_ID.get(id))
@@ -140,6 +158,8 @@
         else if (FAM_KEYS.includes(p.get('family'))) d.fams = new Set([p.get('family')]);   // old links
         if (p.has('cpu')) d.cpus = list(p.get('cpu'), CPU_KEYS);
         if (EOL.includes(p.get('eol'))) d.eol = p.get('eol');
+        MORE.forEach(([k, , opts]) => { if (opts.some((o) => o[0] === p.get(k))) d[k] = p.get(k); });
+        d.ai = p.get('ai') === '1';
         Object.assign(state, d);
         state.cur = BY_ID.get(p.get('d') || p.get('pick') || '') || null;                   // pick: old links
         state.cmp = (p.get('c') || '').split(',').map((id) => BY_ID.get(id)).filter(Boolean).slice(0, CMP_MAX);
@@ -149,6 +169,8 @@
         const p = new URLSearchParams();
         if (state.fams.size !== FAM_KEYS.length) p.set('fam', state.fams.size ? FAM_KEYS.filter((k) => state.fams.has(k)).join(',') : 'none');
         if (state.eol !== 'off') p.set('eol', state.eol);
+        MORE.forEach(([k]) => { if (state[k] !== 'any') p.set(k, state[k]); });
+        if (state.ai) p.set('ai', '1');
         if (state.cpus.size !== CPU_KEYS.length) p.set('cpu', CPU_KEYS.filter((k) => state.cpus.has(k)).join(','));
         if (state.cmp.length) p.set('c', state.cmp.map((i) => i.id).join(','));
         if (state.view === 'sheet' && state.cur) p.set('d', state.cur.id);
@@ -250,10 +272,11 @@
         FAM_KEYS.forEach((k) => {
             const b = btn('fam');
             b.setAttribute('aria-pressed', String(state.fams.has(k)));
-            const im = el('img'); im.src = FAMILIES[k].icon; im.alt = ''; im.width = 22; im.height = 22;
+            const im = el('img'); im.src = k === 'other' && otherIcon ? otherIcon : FAMILIES[k].icon; im.alt = ''; im.width = 22; im.height = 22;
+            if (k === 'other') { im.id = 'otherIcon'; im.classList.toggle('own', !!otherIcon); }
             b.appendChild(im);
             b.appendChild(el('span', 'fam-name', tr(FAMILIES[k].name)));
-            b.appendChild(el('span', 'fam-n', String(CATALOG.filter((i) => i.family === k && matchEol(i) && i.cpu.some((c) => state.cpus.has(c))).length)));
+            b.appendChild(el('span', 'fam-n', String(CATALOG.filter((i) => i.family === k && passes(i, 'fam')).length)));
             b.addEventListener('click', () => { if (state.fams.has(k)) state.fams.delete(k); else state.fams.add(k); paint(); });
             fg.appendChild(b);
         });
@@ -262,13 +285,36 @@
         CPU_KEYS.forEach((k) => {
             const b = btn('pchip', tr(CPUS[k]));
             b.setAttribute('aria-pressed', String(state.cpus.has(k)));
-            const n = CATALOG.filter((i) => state.fams.has(i.family) && matchEol(i) && i.cpu.includes(k)).length;
+            const n = CATALOG.filter((i) => passes(i, 'cpu') && i.cpu.includes(k)).length;
             b.classList.toggle('empty', n === 0);
             b.title = fill(tr(n === 1 ? '{n} system' : '{n} systems'), { n });
             b.addEventListener('click', () => { if (state.cpus.has(k)) state.cpus.delete(k); else state.cpus.add(k); paint(); });
             cr.appendChild(b);
         });
         document.querySelectorAll('#eolSeg .seg-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.eol === state.eol)));
+        const mr = $('moreRow');
+        mr.textContent = '';
+        MORE.forEach(([k, label, opts]) => {
+            const sec = el('div', 'more-f');
+            sec.appendChild(el('span', 'more-l', tr(label)));
+            const seg = el('div', 'seg seg-sm');
+            seg.style.gridTemplateColumns = 'repeat(' + opts.length + ', auto)';
+            seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', tr(label));
+            opts.forEach(([v, l]) => {
+                const b = btn('seg-btn', tr(l));
+                b.setAttribute('aria-pressed', String(state[k] === v));
+                b.addEventListener('click', () => { state[k] = v; paint(); });
+                seg.appendChild(b);
+            });
+            sec.appendChild(seg);
+            mr.appendChild(sec);
+        });
+        const aiN = CATALOG.filter((i) => i.ai && passes(Object.assign({}, i, { ai: true }))).length;
+        const ai = btn('pchip ai-chip', tr('AI built in') + ' · ' + aiN);
+        ai.setAttribute('aria-pressed', String(state.ai));
+        ai.title = tr('Systems that ship an AI assistant or local models');
+        ai.addEventListener('click', () => { state.ai = !state.ai; paint(); });
+        mr.appendChild(ai);
         $('famAll').textContent = tr(state.fams.size === FAM_KEYS.length ? 'None' : 'All');
         $('cpuAll').textContent = tr(state.cpus.size === CPU_KEYS.length ? 'None' : 'All');
         const n = CATALOG.filter(inFilters).length;
@@ -673,6 +719,53 @@
         const all = CATALOG.filter(inFilters).filter((i) => i !== state.cur);
         if (all.length) open(all[Math.floor(Math.random() * all.length)]);
     }
+    // ---------- motion on the start ----------
+    // The Other tile shows a different system from that family every 1-3 seconds,
+    // and distro logos drift up behind the start. Both hold still under reduced
+    // motion, behind a sheet, and when the pause button is pressed.
+    let otherIcon = '';
+    let paused = false;
+    const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const moving = () => !paused && !reduced() && !document.hidden && !$('stage').classList.contains('sheet-open');
+    function cycleOther() {
+        if (moving()) {
+            const pool = CATALOG.filter((i) => i.family === 'other' && i.ownIcon && passes(i, 'fam'));
+            const img = $('otherIcon');
+            if (pool.length && img) {
+                otherIcon = pool[Math.floor(Math.random() * pool.length)].icon;
+                img.src = otherIcon;
+                img.classList.add('own');
+            }
+        }
+        setTimeout(cycleOther, 1000 + Math.random() * 2000);
+    }
+    function buildSky() {
+        const sky = $('sky');
+        const icons = CATALOG.filter((i) => i.ownIcon).sort(() => Math.random() - 0.5).slice(0, 32);
+        const lanes = 10;
+        icons.forEach((i, n) => {
+            const s = el('span', 'sky-logo');
+            const im = el('img'); im.src = i.icon; im.alt = ''; im.loading = 'lazy';
+            s.appendChild(im);
+            const lane = n % lanes;
+            const dur = 34 + ((n * 7) % 19);
+            s.style.setProperty('--x', ((lane + 0.15 + ((n * 37) % 70) / 100) * (100 / lanes)) + '%');
+            s.style.setProperty('--y', ((n * 29) % 100) + '%');
+            s.style.setProperty('--dur', dur + 's');
+            s.style.setProperty('--delay', -((n * 13) % dur) + 's');
+            s.style.setProperty('--tilt', (((n * 5) % 13) - 6) + 'deg');
+            s.style.setProperty('--scale', String(0.7 + ((n * 3) % 6) / 10));
+            sky.appendChild(s);
+        });
+    }
+    function setPaused(on) {
+        paused = on;
+        $('stage').classList.toggle('still', on);
+        const b = $('motionBtn');
+        b.setAttribute('aria-pressed', String(on));
+        b.textContent = on ? '▶ ' + tr('Play motion') : '❚❚ ' + tr('Pause motion');
+    }
+
     // ---------- search by name, over the page ----------
     let popFrom = null;
     function openPop() {
@@ -739,8 +832,12 @@
             else if ((e.key === 'f' || e.key === 'F') && state.cur && state.view === 'sheet') toggleFav(state.cur);
             else if ((e.key === 'c' || e.key === 'C') && state.cur && state.view === 'sheet') toggleCmp(state.cur);
         });
+        buildSky();
+        $('motionBtn').addEventListener('click', () => setPaused(!paused));
+        setPaused(false);
         fromHash();
+        setTimeout(cycleOther, 1500);
     });
     window.addEventListener('hashchange', fromHash);
-    window.addEventListener('carino:langchange', () => { $('find').placeholder = tr('Find by name'); $('find').setAttribute('aria-label', tr('Find by name')); paint(); });
+    window.addEventListener('carino:langchange', () => { setPaused(paused); $('find').placeholder = tr('Find by name'); $('find').setAttribute('aria-label', tr('Find by name')); paint(); });
 })();

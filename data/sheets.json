@@ -18217,7 +18217,8 @@
   "repo": "arch",
   "repoNote": "Arch’s packages",
   "checked": "2026-12",
-  "draft": false
+  "draft": false,
+  "aiMade": "Its maker says AI coding agents wrote all the code in Omarchy 4 (Quattro)."
  },
  "biglinux.com.br": {
   "line": "A Brazilian desktop built on Manjaro, with KDE Plasma and many tools of its own for everyday users.",
